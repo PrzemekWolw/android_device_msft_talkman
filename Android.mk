@@ -26,7 +26,7 @@
 LOCAL_PATH := $(call my-dir)
 
 include $(CLEAR_VARS)
-LOCAL_MODULE := cityman_wlan_mac
+LOCAL_MODULE := talkman_wlan_mac
 include $(BUILD_PHONY_PACKAGE)
 
 # qcacld reads the WLAN MAC from wlan/qca_cld/wlan_mac.bin: the Lumia
@@ -52,15 +52,15 @@ $(BT_FW_DIR)/btnv32.bin:
 	@ln -sf /vendor/firmware/nvm_tlv_3.2.bin $@
 ALL_DEFAULT_INSTALLED_MODULES += $(BT_FW_DIR)/btfw32.tlv $(BT_FW_DIR)/btnv32.bin
 
-ifneq ($(filter cityman, $(TARGET_DEVICE)),)
+ifneq ($(filter talkman, $(TARGET_DEVICE)),)
 
 # LK, Android 16 TWRP and the script that installs them, as RADIO/ files of
 # the target files: releasetools.py puts them in the ROM zip, which replaces
 # the official LK and the old TWRP (see bootchain/README.md).
 # Before the includes below, which change LOCAL_PATH.
 $(call add-radio-file,bootchain/emmc_appsboot.mbn)
-$(call add-radio-file,bootchain/twrp-cityman-a16.img)
-$(call add-radio-file,bootchain/cityman-bootchain.sh)
+$(call add-radio-file,bootchain/twrp-talkman-a16.img)
+$(call add-radio-file,bootchain/talkman-bootchain.sh)
 
 include $(call all-makefiles-under,$(LOCAL_PATH))
 

@@ -1,6 +1,6 @@
 
 #
-# System prop for Lumia 950 XL (Cityman)
+# System prop for Lumia 950 XL (Talkman)
 #
 
 # Audio
@@ -187,17 +187,17 @@ wifi.supplicant_scan_interval=15
 
 
 # ACDB: the loader does not find the files on its own, list them. The
-# Cityman files match the Cityman ADSP firmware.
-persist.audio.calfile0=/vendor/etc/acdbdata/cityman/Cityman_Bluetooth_cal.acdb
-persist.audio.calfile1=/vendor/etc/acdbdata/cityman/Cityman_General_cal.acdb
-persist.audio.calfile2=/vendor/etc/acdbdata/cityman/Cityman_Global_cal.acdb
-persist.audio.calfile3=/vendor/etc/acdbdata/cityman/Cityman_Handset_cal.acdb
-persist.audio.calfile4=/vendor/etc/acdbdata/cityman/Cityman_Hdmi_cal.acdb
-persist.audio.calfile5=/vendor/etc/acdbdata/cityman/Cityman_Headset_cal.acdb
-persist.audio.calfile6=/vendor/etc/acdbdata/cityman/Cityman_Speaker_cal.acdb
+# Talkman files match the Talkman ADSP firmware.
+persist.audio.calfile0=/vendor/etc/acdbdata/talkman/Talkman_Bluetooth_cal.acdb
+persist.audio.calfile1=/vendor/etc/acdbdata/talkman/Talkman_General_cal.acdb
+persist.audio.calfile2=/vendor/etc/acdbdata/talkman/Talkman_Global_cal.acdb
+persist.audio.calfile3=/vendor/etc/acdbdata/talkman/Talkman_Handset_cal.acdb
+persist.audio.calfile4=/vendor/etc/acdbdata/talkman/Talkman_Hdmi_cal.acdb
+persist.audio.calfile5=/vendor/etc/acdbdata/talkman/Talkman_Headset_cal.acdb
+persist.audio.calfile6=/vendor/etc/acdbdata/talkman/Talkman_Speaker_cal.acdb
 
 # NetBpfLoad refuses kernels older than 5.4 on Android 16 and netd then aborts;
-# the lineage-23-cityman kernel carries the needed BPF backports (as on the
+# the lineage-23-talkman kernel carries the needed BPF backports (as on the
 # OnePlus 2 tree by davigamer987).
 ro.bpf.kver_override=5.4.300
 

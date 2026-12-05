@@ -2,7 +2,7 @@
 # service re-registers it as IRadio@1.4, the oldest HIDL version the
 # Android 16 telephony stack accepts. The slot2 wrapper (-s) runs only on the
 # dual SIM models, next to vendor.ril-daemon2 (persist.radio.multisim.config).
-service vendor.radio-1-4-cityman /vendor/bin/hw/android.hardware.radio@1.4-service.cityman
+service vendor.radio-1-4-talkman /vendor/bin/hw/android.hardware.radio@1.4-service.talkman
     interface android.hardware.radio@1.0::IRadio slot1
     interface android.hardware.radio@1.1::IRadio slot1
     interface android.hardware.radio@1.2::IRadio slot1
@@ -12,7 +12,7 @@ service vendor.radio-1-4-cityman /vendor/bin/hw/android.hardware.radio@1.4-servi
     user system
     group system
 
-service vendor.radio-1-4-cityman2 /vendor/bin/hw/android.hardware.radio@1.4-service.cityman -s
+service vendor.radio-1-4-talkman2 /vendor/bin/hw/android.hardware.radio@1.4-service.talkman -s
     interface android.hardware.radio@1.0::IRadio slot2
     interface android.hardware.radio@1.1::IRadio slot2
     interface android.hardware.radio@1.2::IRadio slot2
@@ -24,4 +24,4 @@ service vendor.radio-1-4-cityman2 /vendor/bin/hw/android.hardware.radio@1.4-serv
     disabled
 
 on property:persist.radio.multisim.config=dsds
-    enable vendor.radio-1-4-cityman2
+    enable vendor.radio-1-4-talkman2

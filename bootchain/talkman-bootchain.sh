@@ -3,10 +3,10 @@
 # Brings the LK in aboot and the recovery partition to what the Updater needs,
 # only where the phone still has the files of the official installer.
 #
-#   cityman-bootchain.sh lk <new LK> <official sha256> <new sha256> <status file>
+#   talkman-bootchain.sh lk <new LK> <official sha256> <new sha256> <status file>
 #     Official LK in aboot: keep it as emmc_appsboot.mbn.official, write the
 #     new one over emmc_appsboot.mbn. Any other LK is left as it is.
-#   cityman-bootchain.sh recovery <new image> <new sha256> <old sha256> <old size> <status file>
+#   talkman-bootchain.sh recovery <new image> <new sha256> <old sha256> <old size> <status file>
 #     Recovery partition empty or holding the old TWRP of the official
 #     installer (sha256 of its first <old size> bytes): write the new image.
 #     Any other recovery is left as it is.
@@ -22,12 +22,12 @@
 #   failed    (recovery) written but the check failed
 
 sha() { sha256sum "$1" 2>/dev/null | cut -d' ' -f1; }
-say() { echo "$1" > "$status"; echo "cityman-bootchain $what: $1${2:+ ($2)}"; }
+say() { echo "$1" > "$status"; echo "talkman-bootchain $what: $1${2:+ ($2)}"; }
 
 update_lk() {
 	new=$1 official_sha=$2 new_sha=$3 status=$4
-	dev=${CITYMAN_ABOOT_DEV:-/dev/block/platform/soc.0/f9824900.sdhci/by-name/aboot}
-	mnt=/tmp/cityman-aboot
+	dev=${TALKMAN_ABOOT_DEV:-/dev/block/platform/soc.0/f9824900.sdhci/by-name/aboot}
+	mnt=/tmp/talkman-aboot
 	lk=$mnt/emmc_appsboot.mbn
 	bak=$mnt/emmc_appsboot.mbn.official
 	unmount() { sync; umount "$mnt" 2>/dev/null; }
@@ -74,7 +74,7 @@ update_lk() {
 
 update_recovery() {
 	new=$1 new_sha=$2 old_sha=$3 old_size=$4 status=$5
-	dev=${CITYMAN_RECOVERY_DEV:-/dev/block/platform/soc.0/f9824900.sdhci/by-name/recovery}
+	dev=${TALKMAN_RECOVERY_DEV:-/dev/block/platform/soc.0/f9824900.sdhci/by-name/recovery}
 
 	[ "$(sha "$new")" = "$new_sha" ] || { say badfile; return; }
 	[ -b "$dev" ] || { say skipped "no recovery partition"; return; }
@@ -109,6 +109,6 @@ shift
 case "$what" in
 lk) update_lk "$@" ;;
 recovery) update_recovery "$@" ;;
-*) echo "cityman-bootchain: unknown command $what" ;;
+*) echo "talkman-bootchain: unknown command $what" ;;
 esac
 exit 0

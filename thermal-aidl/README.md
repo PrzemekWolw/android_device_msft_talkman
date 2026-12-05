@@ -1,12 +1,12 @@
-# AIDL thermal HAL for cityman
+# AIDL thermal HAL for talkman
 
-`android.hardware.thermal-service.cityman` serves
+`android.hardware.thermal-service.talkman` serves
 `android.hardware.thermal.IThermal/default`, interface version 3 (the version
 the Android 16 framework compatibility matrices 202504/202604 ask for). It
 lets `ThermalManagerService` see real temperatures and a throttling status.
 It does not throttle anything: thermal-engine
-(`configs/thermal-engine-cityman.conf`) and the kernel KTM keep doing that.
-The legacy libhardware module in `thermal/` (`thermal.cityman`) is left as it
+(`configs/thermal-engine-talkman.conf`) and the kernel KTM keep doing that.
+The legacy libhardware module in `thermal/` (`thermal.talkman`) is left as it
 is; Android 16 does not load it.
 
 ## Sensors
@@ -60,5 +60,5 @@ values.
   `hardware/interfaces/thermal/aidl/default` (The Android Open Source
   Project, Apache-2.0).
 - Sensor mapping and levels come from this tree's
-  `configs/thermal-engine-cityman.conf` and from the msm8994 kernel device
+  `configs/thermal-engine-talkman.conf` and from the msm8994 kernel device
   tree of `android_kernel_mmo_msm8994` (Android4Lumia950 and its community).

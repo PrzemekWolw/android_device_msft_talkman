@@ -1,4 +1,4 @@
-<!-- HIDL HALs the cityman blobs still provide that the Android 16 framework
+<!-- HIDL HALs the talkman blobs still provide that the Android 16 framework
      matrices (FCM level 5 and newer) no longer list, plus the radio wrappers
      (radio/README.md). -->
 <compatibility-matrix version="2.0" type="framework">

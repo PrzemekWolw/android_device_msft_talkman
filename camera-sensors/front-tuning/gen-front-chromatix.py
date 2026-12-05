@@ -19,8 +19,8 @@ Two kinds of field are emitted as macros instead of plain values, so the
 build can replace them without a second copy of the payload
 (chromatix_front.c):
 
-  .ccm_N             CITYMAN_FRONT_CCM(N, {donor})       colour matrix
-  .lin_knee_in_tT_C  { CITYMAN_FRONT_LIN(C, start, v), ... }  black level
+  .ccm_N             TALKMAN_FRONT_CCM(N, {donor})       colour matrix
+  .lin_knee_in_tT_C  { TALKMAN_FRONT_LIN(C, start, v), ... }  black level
 
 With no option set both expand to the donor's value, so `verify` (which
 checks the donor reading) and `verify-built` on the imx179 libraries are the
@@ -41,7 +41,7 @@ gen = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gen)
 
 DONOR = os.environ.get("CHX_DONOR") or os.path.normpath(
-    os.path.join(HERE, "../../../../../vendor/msft/cityman/proprietary/vendor/lib"))
+    os.path.join(HERE, "../../../../../vendor/msft/talkman/proprietary/vendor/lib"))
 
 # sensor_lib_vs6955.c names: preview (also used for snapshot), video_binning
 # and liveshot, all chx_vfe_t, and common (chx_common_t).
@@ -76,7 +76,7 @@ def macro_fields(cls, text):
     for line in text.split("\n"):
         m = CCM_RE.match(line)
         if m and cls == "chx_vfe_t":
-            line = "\t.ccm_%s = CITYMAN_FRONT_CCM(%s, %s)," % (m.group(1), m.group(1), m.group(2))
+            line = "\t.ccm_%s = TALKMAN_FRONT_CCM(%s, %s)," % (m.group(1), m.group(1), m.group(2))
             nccm += 1
         m = LIN_RE.match(line)
         if m and cls == "chx_common_t":
@@ -84,7 +84,7 @@ def macro_fields(cls, text):
             ch = m.group(2).upper()
             line = "\t.lin_knee_in_t%s_%s = { %s }," % (
                 m.group(1), m.group(2),
-                ", ".join("CITYMAN_FRONT_LIN(%s, %d, %d)" % (ch, vals[0], v) for v in vals))
+                ", ".join("TALKMAN_FRONT_LIN(%s, %d, %d)" % (ch, vals[0], v) for v in vals))
             nlin += 1
         out.append(line)
     want = {"chx_vfe_t": (8, 0), "chx_common_t": (0, gen.LIN_GROUPS)}[cls]
@@ -138,7 +138,7 @@ def emit():
                     " * Regenerate with `gen-front-chromatix.py emit` and check with\n"
                     " * `verify`. */\n" % (cls, n))
             if cls == "chx_common_t":
-                f.write("#define CITYMAN_FRONT_LIN_SPAN %d\n" % lin_span(data))
+                f.write("#define TALKMAN_FRONT_LIN_SPAN %d\n" % lin_span(data))
             f.write(macro_fields(cls, gen.emit_init(cls, data)) + "\n")
         print("  wrote data/chx_front_%s.inc" % n)
     return 0

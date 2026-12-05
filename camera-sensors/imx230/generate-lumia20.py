@@ -3,7 +3,7 @@
 """Generate the private Lumia 20 MP IMX230 mode tables from the stock CDCC.
 
 The init is the public smia_idle table already in smia_registers.h; this
-generator only extracts the Cityman mode deltas. The DCC input is
+generator only extracts the Talkman mode deltas. The DCC input is
 proprietary and stays outside Git.
 
 It also derives the opt-in 2x2-binned mode (LUMIA20-BINNED.md): mode 0 with

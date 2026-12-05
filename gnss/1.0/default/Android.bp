@@ -1,8 +1,8 @@
-// Cityman copy of hardware/interfaces/gnss/1.0/default.
+// Talkman copy of hardware/interfaces/gnss/1.0/default.
 // nmeaCb ignores CAF's off-by-one length so hidl_string does not abort.
 cc_library_shared {
-    name: "android.hardware.gnss@1.0-impl.cityman",
-    stem: "android.hardware.gnss@1.0-impl-cityman",
+    name: "android.hardware.gnss@1.0-impl.talkman",
+    stem: "android.hardware.gnss@1.0-impl-talkman",
     overrides: ["android.hardware.gnss@1.0-impl"],
     defaults: ["hidl_defaults"],
     vendor: true,

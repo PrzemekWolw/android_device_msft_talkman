@@ -33,7 +33,7 @@ namespace android {
 namespace hardware {
 namespace thermal {
 namespace impl {
-namespace cityman {
+namespace talkman {
 
 // One entry per ThrottlingSeverity value, NONE (0) to SHUTDOWN (6).
 constexpr size_t kNumSeverities = static_cast<size_t>(ThrottlingSeverity::SHUTDOWN) + 1;
@@ -124,7 +124,7 @@ class Thermal : public BnThermal {
     std::thread poll_thread_;
 };
 
-}  // namespace cityman
+}  // namespace talkman
 }  // namespace impl
 }  // namespace thermal
 }  // namespace hardware

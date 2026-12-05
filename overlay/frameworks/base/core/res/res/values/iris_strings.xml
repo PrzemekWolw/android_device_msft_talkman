@@ -14,7 +14,7 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
-<!-- cityman: the iris scanner is exposed as a weak IR face sensor (cityman-iris/hal).
+<!-- talkman: the iris scanner is exposed as a weak IR face sensor (talkman-iris/hal).
      Face errors, acquired (help) messages, biometric prompt texts and notifications say
      iris. face_acquired_vendor is in iris_face_strings.xml. -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">

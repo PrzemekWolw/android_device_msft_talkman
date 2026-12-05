@@ -50,13 +50,13 @@ static pthread_mutex_t g_intf_lock = PTHREAD_MUTEX_INITIALIZER;
 static mm_camera_ctrl_t g_cam_ctrl = {0, {{0}}, {0}, {{0}}};
 
 /*
- * Cityman: the iris camera (sensor "ck71ir", CSID3) is a monochrome IR
+ * Talkman: the iris camera (sensor "ck71ir", CSID3) is a monochrome IR
  * sensor. Keep it after the colour cameras, so ids 0 and 1 stay the rear
  * and front cameras. The camera HAL marks it as a system camera (hidden from
  * apps, open to the iris unlock service) unless
- * persist.vendor.camera.cityman.iris=1.
+ * persist.vendor.camera.talkman.iris=1.
  */
-#define CITYMAN_IRIS_SENSOR_NAME "ck71ir"
+#define TALKMAN_IRIS_SENSOR_NAME "ck71ir"
 static uint8_t g_cam_is_iris[MM_CAMERA_MAX_NUM_SENSORS];
 
 static pthread_mutex_t g_handler_lock = PTHREAD_MUTEX_INITIALIZER;
@@ -1447,8 +1447,8 @@ void get_sensor_info()
                 g_cam_ctrl.info[num_cameras].orientation = (int)mount_angle;
                 if (num_cameras < MM_CAMERA_MAX_NUM_SENSORS)
                     g_cam_is_iris[num_cameras] = !strncmp(entity.name,
-                        CITYMAN_IRIS_SENSOR_NAME,
-                        sizeof(CITYMAN_IRIS_SENSOR_NAME) - 1);
+                        TALKMAN_IRIS_SENSOR_NAME,
+                        sizeof(TALKMAN_IRIS_SENSOR_NAME) - 1);
                 num_cameras++;
                 continue;
             }

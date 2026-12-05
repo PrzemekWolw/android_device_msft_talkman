@@ -1,9 +1,9 @@
-# Iris IR camera (Cityman, ACPI `CAMT`)
+# Iris IR camera (Talkman, ACPI `CAMT`)
 
 Sensor module for the Lumia 950 XL iris scanner camera, used by the iris unlock
-face HAL (giannoccarol/cityman-iris). Built only with `CITYMAN_CAMERA_IRIS=true`.
+face HAL (giannoccarol/talkman-iris). Built only with `TALKMAN_CAMERA_IRIS=true`.
 It streams on hardware since 6/11/2026 (CSID3, 0 ECC/CRC errors) with a kernel
-that has the cityman iris CSIPHY changes (MISC1 bit 1 on PHY2 lanes 3/4).
+that has the talkman iris CSIPHY changes (MISC1 bit 1 on PHY2 lanes 3/4).
 
 ## Identification (offline)
 
@@ -41,29 +41,29 @@ The tables are written as the Windows driver does, including the non-standard
 ## Build (opt-in)
 
 ```sh
-export CITYMAN_CAMERA_IRIS=true
-export CITYMAN_CAMERA_IRIS_DCC=/absolute/path/to/0C086101.dcc
+export TALKMAN_CAMERA_IRIS=true
+export TALKMAN_CAMERA_IRIS_DCC=/absolute/path/to/0C086101.dcc
 m libmmcamera_ck71ir
 ```
 
 The daemon probes only the names compiled into
 `libmmcamera2_sensor_modules.so`. `patch-sensor-list-iris.py` turns the
 list tail `ov4688, vs6955` into `vs6955, ck71ir` so the iris is probed after
-the front camera and HAL ids 0/1 do not move (ov4688 is not fitted on cityman);
+the front camera and HAL ids 0/1 do not move (ov4688 is not fitted on talkman);
 the vendor tree ships the patched list.
 
 The HAL sorts the `ck71ir` camera last (id 2), forces the mono effect on it
 (`ro.vendor.camera.mono_ids=2`) and marks it `SYSTEM_CAMERA`: apps see it only
-with `persist.vendor.camera.cityman.iris=1`, the face HAL always.
+with `persist.vendor.camera.talkman.iris=1`, the face HAL always.
 
 `iris-ir-test.sh` lights one PMI8994 torch channel for a bounded time
 (max 100 mA, 20 s). Kernels with `qcom,auto-off-ms` on the torch nodes switch
-it off after 100 ms, so use pulsed tools (cityman-iris `iris_grab -S`).
+it off after 100 ms, so use pulsed tools (talkman-iris `iris_grab -S`).
 
 ## Credits
 
 - Microsoft/Lumia stock driver pack (LumiaWoA `Lumia-Drivers`): the DCC,
   SMIA++ wrapper and ACPI wiring reference.
-- The angler SMIA++ sensor ABI and the Cityman camera device tree are
+- The angler SMIA++ sensor ABI and the Talkman camera device tree are
   inherited from Android4Lumia950, LineageOS/LineageOS-UL, archienz and
   hraj9258 as recorded in the parent camera reports.

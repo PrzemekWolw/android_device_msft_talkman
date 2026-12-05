@@ -17,12 +17,12 @@
 // Device extension of android.hardware.power-service-qti
 // (vendor/qcom/opensource/power), linked into it through the soong config
 // variable qtipower/mode_ext_lib. Keep it a single source file: see the
-// comment at the top of power-ext-cityman.cpp.
+// comment at the top of power-ext-talkman.cpp.
 cc_library_static {
-    name: "libpower_ext_cityman",
+    name: "libpower_ext_talkman",
     vendor: true,
     defaults: ["android.hardware.power-ndk_shared"],
-    srcs: ["power-ext-cityman.cpp"],
+    srcs: ["power-ext-talkman.cpp"],
     header_libs: [
         "libhardware_headers",
         "qti_powerhal_headers",

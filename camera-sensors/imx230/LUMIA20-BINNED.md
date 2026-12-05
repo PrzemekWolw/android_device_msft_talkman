@@ -1,6 +1,6 @@
 # lumia20: opt-in 2x2-binned 30 fps mode
 
-`CITYMAN_CAMERA_LUMIA20_BINNED=true` adds a second mode to the `lumia20`
+`TALKMAN_CAMERA_LUMIA20_BINNED=true` adds a second mode to the `lumia20`
 profile: 2672x1872 RAW10, 2x2 binning of the full 5344x3744 readout, 30 fps.
 The full-resolution 20 fps mode stays first and unchanged. The flag is off by
 default, and with it off the module is byte-identical to the previous source.
@@ -127,13 +127,13 @@ first 73 smia9 writes equal the Windows DCC binned mode at offset 0x0D4B.
 
 ```sh
 # Android: add to the lumia20 environment (Android.mk refuses other profiles)
-CITYMAN_CAMERA_LUMIA20_BINNED=true
+TALKMAN_CAMERA_LUMIA20_BINNED=true
 
 # Host (no phone, no Android build)
-export CITYMAN_CAMERA_SENSOR_PROFILE=lumia20 CITYMAN_CAMERA_AF=true \
-       CITYMAN_CAMERA_LUMIA20_DCC=/path/to/private/0AEACA05.dcc
-CITYMAN_CAMERA_LUMIA20_BINNED=true ./test.sh KERNEL ARM_GCC_PREFIX OUT
-CITYMAN_CAMERA_LUMIA20_BINNED=true ./test-consumer.sh KERNEL ARM_GCC_PREFIX ANGLER_VENDOR_LIB OUT
+export TALKMAN_CAMERA_SENSOR_PROFILE=lumia20 TALKMAN_CAMERA_AF=true \
+       TALKMAN_CAMERA_LUMIA20_DCC=/path/to/private/0AEACA05.dcc
+TALKMAN_CAMERA_LUMIA20_BINNED=true ./test.sh KERNEL ARM_GCC_PREFIX OUT
+TALKMAN_CAMERA_LUMIA20_BINNED=true ./test-consumer.sh KERNEL ARM_GCC_PREFIX ANGLER_VENDOR_LIB OUT
 ```
 
 `test.sh` now checks, for every mode: output, crop and window sizes against
@@ -162,12 +162,12 @@ MCLK does not change, so the module can be swapped by bind mount without a
 reboot (camera services restarted).
 
 1. Build only the module, when no `los23-build-*` container is running, from
-   a `los23` tree whose `device/msft/cityman` has this commit:
+   a `los23` tree whose `device/msft/talkman` has this commit:
 
    ```sh
-   cd android-cityman/build-env-l23
-   TARGET="libmmcamera_imx230 CITYMAN_CAMERA_LUMIA20_BINNED=true" ./run-build.sh build-rom.sh
-   # out/target/product/cityman/vendor/lib/libmmcamera_imx230.so (private: DCC data)
+   cd android-talkman/build-env-l23
+   TARGET="libmmcamera_imx230 TALKMAN_CAMERA_LUMIA20_BINNED=true" ./run-build.sh build-rom.sh
+   # out/target/product/talkman/vendor/lib/libmmcamera_imx230.so (private: DCC data)
    ```
 
 2. Install as a bind mount (`adb root`):

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Vendor acquired messages of the iris unlock face HAL (cityman-iris/hal). -->
+<!-- Vendor acquired messages of the iris unlock face HAL (talkman-iris/hal). -->
 <resources>
     <string-array name="face_acquired_vendor">
         <item>Open your eyes</item>

@@ -14,7 +14,7 @@
 # limitations under the License.
 #
 
-DEVICE_PATH := device/msft/cityman
+DEVICE_PATH := device/msft/talkman
 
 BUILD_BROKEN_DUP_RULES := true
 # Qualcomm blobs read legacy property names (sys.listeners., radio.atfwd., net.r_rmnet, ...)
@@ -28,7 +28,7 @@ BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 # bullhead: the Lumia 950 TWRP is built from the Nexus 5X tree.
 # angler and bullhead are also real Nexus phones: releasetools.py stops the
 # install when the Lumia DPP partition is missing.
-TARGET_OTA_ASSERT_DEVICE := cityman,talkman,angler,bullhead
+TARGET_OTA_ASSERT_DEVICE := talkman,talkman,angler,bullhead
 
 # Architecture
 TARGET_ARCH := arm64
@@ -72,7 +72,7 @@ BOARD_KERNEL_BASE        := 0x00000000
 BOARD_KERNEL_PAGESIZE    := 4096
 BOARD_KERNEL_TAGS_OFFSET := 0x01E00000
 BOARD_RAMDISK_OFFSET     := 0x02000000
-BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.hardware=cityman boot_cpus=0-3
+BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.hardware=talkman boot_cpus=0-3
 BOARD_KERNEL_CMDLINE += lpm_levels.sleep_disabled=1 msm_poweroff.download_mode=0
 BOARD_KERNEL_CMDLINE += loop.max_part=7 androidboot.boot_devices=soc.0/f9824900.sdhci
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
@@ -84,13 +84,11 @@ BOARD_MKBOOTIMG_ARGS := --ramdisk_offset $(BOARD_RAMDISK_OFFSET) --tags_offset $
 #KERNEL_TOOLCHAIN := $(shell pwd)/prebuilts/arm64-gcc/bin
 #KERNEL_TOOLCHAIN_PREFIX := aarch64-elf-
 # Kernel: giannoccarol/android_kernel_mmo_msm8994, branch
-# lineage-20-cityman-camera (mmo_defconfig), based on lineage-20-cityman.
+# lineage-20-talkman-camera (mmo_defconfig), based on lineage-20-talkman.
 # Camera changes are integrated selectively on the Android 13 baseline.
-# Image.gz-dtb carries the
-# talkman and cityman DTBs; LK2ND selects cityman (androidboot.dtb_idx=1).
-# boot_cpus=0-3 starts only the A53 cluster; init.cityman.power.sh brings
-# cpu4-7 online after the A57 policy is set. The kernel carries the cityman
-# KTM limits (cityman-thermal.dtsi). Eight cores are untested on the phone.
+# Image.gz-dtb carries the talkman and 950 XL DTBs; LK selects talkman
+# by chip id. boot_cpus=0-3 starts only the A53 cluster;
+# init.talkman.power.sh brings cpu4-5 online after the A57 policy is set.
 TARGET_KERNEL_SOURCE := kernel/mmo/msm8994
 TARGET_KERNEL_CONFIG := mmo_defconfig
 TARGET_KERNEL_CLANG_COMPILE := false
@@ -123,7 +121,7 @@ USE_XML_AUDIO_POLICY_CONF := 1
 BOARD_HAVE_BLUETOOTH := true
 BOARD_HAVE_BLUETOOTH_QCOM := true
 # The prebuilt wcnss_filter uses the wc_transport.* properties without
-# the vendor. prefix, like init.cityman.rc.
+# the vendor. prefix, like init.talkman.rc.
 QCOM_BT_USE_OLD_WCNSS_FILTER := true
 BOARD_HAS_QCA_BT_ROME := true
 WCNSS_FILTER_USES_SIBS := true
@@ -188,14 +186,14 @@ BOARD_RECOVERYIMAGE_PARTITION_SIZE := 33554432
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 3221225472
 BOARD_SYSTEMIMAGE_JOURNAL_SIZE := 0
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 11649679360
-# Android mounts the cache partition as /metadata (fstab.cityman); recovery and
+# Android mounts the cache partition as /metadata (fstab.talkman); recovery and
 # the OTA tools still see it as /cache (recovery.fstab) and size blocks from it.
 BOARD_CACHEIMAGE_PARTITION_SIZE := 100663296
 # Creates the /metadata mount point in the system root: first stage init
 # mounts the cache partition there and moves the mount on switch_root.
 BOARD_USES_METADATA_PARTITION := true
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
-# The cityman vendor partition (mmcblk0p54) is 260 MiB. The old value, 248 MiB,
+# The talkman vendor partition (mmcblk0p54) is 260 MiB. The old value, 248 MiB,
 # came from bullhead and left 12 MiB unused, and the image was so full that
 # ext4's reserved clusters refused any write on the device.
 BOARD_VENDORIMAGE_PARTITION_SIZE := 272629760
@@ -220,7 +218,7 @@ TARGET_PER_MGR_ENABLED := true
 TARGET_USES_INTERACTION_BOOST := true
 TARGET_USES_NON_LEGACY_POWERHAL := true
 # Power hints through perf locks: the OnePlus 2 perfd client has no perf_hint
-$(call soong_config_set,qtipower,mode_ext_lib,libpower_ext_cityman)
+$(call soong_config_set,qtipower,mode_ext_lib,libpower_ext_talkman)
 # Double tap to wake: F12 wakeup gesture of the Synaptics touch controller
 $(call soong_config_set,qtipower,tap_to_wake_node,/sys/devices/soc.0/f9923000.i2c/i2c-1/1-004b/wake_gesture)
 
@@ -237,13 +235,13 @@ TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)
 BOARD_SEPOLICY_DIRS += \
     $(DEVICE_PATH)/sepolicy
 SELINUX_IGNORE_NEVERALLOWS := true
-# Iris unlock face HAL (vendor/cityman-iris, see device.mk)
-ifeq ($(CITYMAN_CAMERA_IRIS),true)
-BOARD_SEPOLICY_DIRS += vendor/cityman-iris/hal/sepolicy
+# Iris unlock face HAL (vendor/talkman-iris, see device.mk)
+ifeq ($(TALKMAN_CAMERA_IRIS),true)
+BOARD_SEPOLICY_DIRS += vendor/talkman-iris/hal/sepolicy
 endif
 
 # Android 16 has no LD_SHIM_LIBS: the blobs that need a shim are patched to
-# load it (vendor/msft/cityman/README-cityman-a16.md).
+# load it (vendor/msft/talkman/README-talkman-a16.md).
 
 
 
@@ -274,4 +272,4 @@ BOARD_NFC_CHIPSET := pn547
 BOARD_NFC_HAL_SUFFIX := msm8992
 BOARD_NFC_DEVICE := "/dev/pn547"
 
--include vendor/msft/cityman/BoardConfigVendor.mk
+-include vendor/msft/talkman/BoardConfigVendor.mk

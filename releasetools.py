@@ -84,7 +84,7 @@ def OTA_RequireExt4Metadata(info):
 # misc. The official installer left two things that cannot do that: its LK
 # (Android4Lumia950 lk2nd 80dcd67) does not start the recovery partition on a
 # reboot to recovery, and its TWRP cannot run Android 16 zips (old kernel, A16
-# vendor libraries in its shell). bootchain/cityman-bootchain.sh replaces
+# vendor libraries in its shell). bootchain/talkman-bootchain.sh replaces
 # them, only when it finds exactly those files: the LK in aboot (keeping the
 # official one as emmc_appsboot.mbn.official) and the recovery partition when
 # it is empty or holds the old TWRP. Anything else is left as it is. Runs
@@ -95,10 +95,10 @@ LK_OFFICIAL_SHA256 = (
 TWRP_OLD_SHA256 = (
     "02a9c3105f50033dbb72b9948befe9be74299ee2ca1b09ea594e40ad168b9704")
 TWRP_OLD_SIZE = 35651584
-BOOTCHAIN_FILES = ("emmc_appsboot.mbn", "twrp-cityman-a16.img",
-                   "cityman-bootchain.sh")
-LK_STATUS = "/tmp/cityman-lk.status"
-RECOVERY_STATUS = "/tmp/cityman-recovery.status"
+BOOTCHAIN_FILES = ("emmc_appsboot.mbn", "twrp-talkman-a16.img",
+                   "talkman-bootchain.sh")
+LK_STATUS = "/tmp/talkman-lk.status"
+RECOVERY_STATUS = "/tmp/talkman-recovery.status"
 LK_MESSAGES = (
     ("updated", "Bootloader (LK) updated. The official one is kept in aboot "
                 "as emmc_appsboot.mbn.official."),
@@ -120,7 +120,7 @@ RECOVERY_MESSAGES = (
     ("skipped", "Recovery: partition not usable, left as it is."),
     ("badfile", "Recovery: TWRP image in the zip is damaged, left as it is."),
     ("failed", "Recovery: writing the Android 16 TWRP failed. The ROM is "
-               "installed; flash twrp-cityman-a16.img to recovery from "
+               "installed; flash twrp-talkman-a16.img to recovery from "
                "fastboot."),
 )
 
@@ -134,25 +134,22 @@ def OTA_UpdateBootchain(info):
     data[f] = info.input_zip.read("RADIO/" + f)
     common.ZipWriteStr(info.output_zip, "install/bootchain/" + f, data[f])
   lk_sha = hashlib.sha256(data["emmc_appsboot.mbn"]).hexdigest()
-  twrp_sha = hashlib.sha256(data["twrp-cityman-a16.img"]).hexdigest()
+  twrp_sha = hashlib.sha256(data["twrp-talkman-a16.img"]).hexdigest()
 
   s = info.script
   for f in BOOTCHAIN_FILES:
     s.AppendExtra('package_extract_file("install/bootchain/%s", "/tmp/%s");'
                   % (f, f))
-  sh = '"/sbin/sh", "/tmp/cityman-bootchain.sh"'
+  sh = '"/sbin/sh", "/tmp/talkman-bootchain.sh"'
 
   s.Print("Checking the recovery partition...")
-  s.AppendExtra('run_program(%s, "recovery", "/tmp/twrp-cityman-a16.img", '
+  s.AppendExtra('run_program(%s, "recovery", "/tmp/twrp-talkman-a16.img", '
                 '"%s", "%s", "%d", "%s");'
                 % (sh, twrp_sha, TWRP_OLD_SHA256, TWRP_OLD_SIZE,
                    RECOVERY_STATUS))
   AddStatusMessages(s, RECOVERY_STATUS, RECOVERY_MESSAGES, "Recovery")
 
-  s.Print("Checking the bootloader (LK)...")
-  s.AppendExtra('run_program(%s, "lk", "/tmp/emmc_appsboot.mbn", "%s", '
-                '"%s", "%s");' % (sh, LK_OFFICIAL_SHA256, lk_sha, LK_STATUS))
-  AddStatusMessages(s, LK_STATUS, LK_MESSAGES, "Bootloader (LK)")
+  s.Print("Bootloader (LK) left as it is. The Lumia 950 XL LK drives the wrong panel.")
   return
 
 def AddStatusMessages(script, status, messages, name):

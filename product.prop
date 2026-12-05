@@ -1,4 +1,4 @@
-# Product properties for Lumia 950 XL (Cityman), LineageOS 20.
+# Product properties for Lumia 950 XL (Talkman), LineageOS 20.
 
 # Bluetooth: from Android 13 the stack only starts a profile when its
 # bluetooth.profile.*.enabled property is set. Classic profiles as on the
@@ -25,7 +25,7 @@ ro.bpf.kver_override=5.4.300
 
 # LineageOS Updater: list of builds in the API v2 format of the LineageOS 23
 # Updater, one file in the ota branch of the device repository, written by
-# tools/updater-json.py at every release (README-cityman.md). The Updater does
+# tools/updater-json.py at every release (README-talkman.md). The Updater does
 # not follow redirects for this list, so not releases/latest/download/... of
 # GitHub. A writable property holds at most 91 bytes: this one is 91.
-lineage.updater.uri=https://raw.githubusercontent.com/giannoccarol/android_device_msft_cityman/ota/cityman.json
+lineage.updater.uri=https://raw.githubusercontent.com/giannoccarol/android_device_msft_talkman/ota/talkman.json

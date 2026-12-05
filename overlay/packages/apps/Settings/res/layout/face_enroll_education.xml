@@ -14,7 +14,7 @@
   ~ See the License for the specific language governing permissions and
   ~ limitations under the License
   -->
-<!-- cityman overlay of packages/apps/Settings/res/layout/face_enroll_education.xml:
+<!-- talkman overlay of packages/apps/Settings/res/layout/face_enroll_education.xml:
      static iris illustration instead of the empty face education video. -->
 
 <com.google.android.setupdesign.GlifLayout
@@ -43,7 +43,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/face_enroll_education_lottie_frame_margin_top">
 
-            <!-- cityman: the AOSP education video (raw/face_education.mp4) is an empty
+            <!-- talkman: the AOSP education video (raw/face_education.mp4) is an empty
                  placeholder, so the iris illustration is drawn behind the (invisible) video
                  view and stays visible in both the default and the accessibility setup.
                  No new resources (id/dimen) on purpose: overlays only replace. -->
@@ -77,7 +77,7 @@
                 android:contentDescription="@string/settingslib_illustration_content_description"
                 app:lottie_speed="1.5" />
 
-            <!-- cityman: kept as an empty View (FaceEnrollEducation only toggles its
+            <!-- talkman: kept as an empty View (FaceEnrollEducation only toggles its
                  visibility) so it does not draw a second icon over the iris image. -->
             <View
                 android:id="@+id/illustration_accessibility"

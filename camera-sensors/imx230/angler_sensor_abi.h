@@ -4,8 +4,8 @@
  * Kernel-facing records are included from the matching GPL kernel SDK.
  * This is not the Qualcomm proprietary sensor SDK header.
  */
-#ifndef CITYMAN_ANGLER_SENSOR_ABI_H
-#define CITYMAN_ANGLER_SENSOR_ABI_H
+#ifndef TALKMAN_ANGLER_SENSOR_ABI_H
+#define TALKMAN_ANGLER_SENSOR_ABI_H
 
 typedef __UINT8_TYPE__ uint8_t;
 typedef __UINT16_TYPE__ uint16_t;
@@ -114,6 +114,6 @@ ABI_OFFSET(struct angler_sensor_descriptor, exposure, 0x1668);
 ABI_OFFSET(struct angler_sensor_descriptor, disabled_extensions, 0x1684);
 ABI_SIZE(struct angler_sensor_descriptor, 0x17d0);
 
-extern struct angler_sensor_descriptor cityman_imx230_descriptor;
+extern struct angler_sensor_descriptor talkman_imx230_descriptor;
 void *sensor_open_lib(void);
 #endif

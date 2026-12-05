@@ -14,7 +14,7 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
-<!-- cityman: the iris scanner is exposed as a weak (class 2) IR face sensor.
+<!-- talkman: the iris scanner is exposed as a weak (class 2) IR face sensor.
      These strings rename Face Unlock to Iris Unlock. Strings that come from
      res-product keep product="default" (the only variant built for a phone):
      an overlay without product would clash with it in aapt2. -->

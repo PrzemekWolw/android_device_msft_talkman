@@ -1,15 +1,15 @@
-# Cityman rear camera tuning
+# Talkman rear camera tuning
 
 Libraries for the rear IMX230 module, built from C:
 
 | Library | Source | What it is |
 |---|---|---|
 | `libchromatix_imx230_*.so` (10) | `chromatix/chromatix_lib.c` + `chromatix/data/*.inc` | ISP and 3A tuning |
-| `libactuator_cityman.so` | `actuator_lib_cityman.c` | lens actuator driver data |
-| `libactuator_cityman_{camera,camcorder}.so` | `af/af_tuning_lib.c` + `af/data/*.inc` | AF search tuning |
+| `libactuator_talkman.so` | `actuator_lib_talkman.c` | lens actuator driver data |
+| `libactuator_talkman_{camera,camcorder}.so` | `af/af_tuning_lib.c` + `af/data/*.inc` | AF search tuning |
 
 `camera-sensors/imx230/sensor_lib_imx230.c` names these chromatix libraries and,
-with `CITYMAN_CAMERA_AF_NAME=cityman` (the default), this actuator.
+with `TALKMAN_CAMERA_AF_NAME=talkman` (the default), this actuator.
 
 ## Origin
 
@@ -32,7 +32,7 @@ branch `lineage-18.1-talkman`, `camera/sensors/imx230` at `901b039`. The 950 and
 
 `chromatix/gen-chromatix-c.py verify` and `af/gen-af-c.py verify` report every
 payload identical to the donor apart from the declared overrides. The donor must be
-the angler IMX377 as shipped: the cityman vendor tree replaced its `common` and
+the angler IMX377 as shipped: the talkman vendor tree replaced its `common` and
 `cpp_*` libraries in `d859261` with an Android 13 tuning, so point the chromatix
 generator at the earlier files:
 
@@ -45,9 +45,9 @@ CHX_DONOR=<dir with the libchromatix_imx377_*.so of d859261^> ./gen-chromatix-c.
 were confirmed with it, so regenerate selectively (`emit cpp_`) rather than
 overwriting it.
 
-## Cityman changes
+## Talkman changes
 
-- Library and symbol names `talkman` → `cityman`.
+- Library and symbol names `talkman` → `talkman`.
 - Lens positions from this phone's module NVM (`dumps/af-diag-20261027` in the
   project folder), read as running sums like the talkman ones: far end 626,
   infinity 909, mid 1178, near end 1452 (talkman: 654 / 900 / 1149 / 1437).
@@ -73,5 +73,5 @@ overwriting it.
   `gen-chromatix-c.py`. Indoor photos were at mean luma 42–82 / 255 with AE
   converged.
 
-Not yet verified on a cityman: these libraries were built and checked against
+Not yet verified on a talkman: these libraries were built and checked against
 the donors, the phone test is pending.

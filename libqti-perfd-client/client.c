@@ -19,7 +19,7 @@
  *
  * The CAF thermal-engine has a DT_NEEDED on this library, so the
  * process cannot even start without a file of this name on vendor. The
- * cityman conf applies cluster / GPU / battery policy through
+ * talkman conf applies cluster / GPU / battery policy through
  * libthermalioctl and sysfs. MP-CTL profile switches are optional and
  * are resolved with dlsym("perf_lock_use_profile"); returning -1 there
  * is "no profile", not a crash.

@@ -16,7 +16,7 @@ rescaled (the micrometre scan-step tables) or inverted (CAF/TAF ends).
 import os, re, struct, subprocess, sys
 
 HERE  = os.path.dirname(os.path.abspath(__file__))
-DONOR = os.path.normpath(os.path.join(HERE, "../../../../../../vendor/msft/cityman/proprietary/vendor/lib"))
+DONOR = os.path.normpath(os.path.join(HERE, "../../../../../../vendor/msft/talkman/proprietary/vendor/lib"))
 MODES = ["camera", "camcorder"]
 TUNING_AT = 8            # the struct starts at .data + 8
 SIZE      = 4992

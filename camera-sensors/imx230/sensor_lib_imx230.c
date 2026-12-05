@@ -1,9 +1,9 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #include "angler_sensor_abi.h"
 #include "profile.h"
-#ifdef CITYMAN_CAMERA_NUBIA24
+#ifdef TALKMAN_CAMERA_NUBIA24
 #include "nubia24_registers.generated.h"
-#elif defined(CITYMAN_CAMERA_LUMIA20)
+#elif defined(TALKMAN_CAMERA_LUMIA20)
 #include "smia_registers.h"
 #include "lumia20_registers.generated.h"
 #else
@@ -20,7 +20,7 @@
     .config_val = (config), .delay = (wait) }
 
 static struct msm_camera_i2c_reg_array reset[] = {{0x0103, 1, 0}};
-#ifndef CITYMAN_CAMERA_NUBIA24
+#ifndef TALKMAN_CAMERA_NUBIA24
 /*
  * smia_idle (the Lumia common init) makes the sensor reorder its MIPI lanes
  * (0x50b8..0x50bb = 2, 1, 3, 0): on Windows that is the lane routing. On
@@ -37,7 +37,7 @@ static struct msm_camera_i2c_reg_array prologue[] = {
     {0x0136, 0x0999, 0},
 };
 #endif
-#ifdef CITYMAN_CAMERA_LUMIA20
+#ifdef TALKMAN_CAMERA_LUMIA20
 /*
  * The Lumia DCC mode tables set PLL, geometry and link rate but no frame
  * length, exposure or gains: the Windows driver writes them at run time.
@@ -59,7 +59,7 @@ static struct msm_camera_i2c_reg_array lumia20_frame[] = {
     {0x0212, 0x01, 0}, {0x0213, 0x00, 0}, {0x0214, 0x01, 0}, {0x0215, 0x00, 0},
 };
 #endif
-#ifdef CITYMAN_CAMERA_LUMIA20_BINNED
+#ifdef TALKMAN_CAMERA_LUMIA20_BINNED
 /*
  * With two modes each resolution table carries its own frame length: the
  * init value (3952) would otherwise stay in force after a switch, and the
@@ -134,7 +134,7 @@ static int32_t fill_exposure(uint32_t gain, uint32_t digital_gain, uint32_t line
     return 0;
 }
 
-#ifdef CITYMAN_CAMERA_NUBIA24
+#ifdef TALKMAN_CAMERA_NUBIA24
 #define CSI_EXTRA_CIDS {1, 0x36, CSI_DECODE_10BIT}, {3, CSI_EMBED_DATA, CSI_DECODE_8BIT},
 #else
 #define CSI_EXTRA_CIDS
@@ -155,12 +155,12 @@ static int32_t fill_exposure(uint32_t gain, uint32_t digital_gain, uint32_t line
     }}
 
 __attribute__((visibility("default")))
-struct angler_sensor_descriptor cityman_imx230_descriptor = {
+struct angler_sensor_descriptor talkman_imx230_descriptor = {
     .slave = {
         .sensor_name = "imx230", .camera_id = CAMERA_0, .slave_addr = 0x20,
-#ifdef CITYMAN_CAMERA_AF
+#ifdef TALKMAN_CAMERA_AF
         /* AF/OIS controller of the Carrera module; kernel node actuator0. */
-        .actuator_name = CITYMAN_CAMERA_AF_NAME,
+        .actuator_name = TALKMAN_CAMERA_AF_NAME,
 #endif
         .i2c_freq_mode = I2C_STANDARD_MODE, .addr_type = MSM_CAMERA_I2C_WORD_ADDR,
         .sensor_id_info = { .sensor_id_reg_addr = 0x0016, .sensor_id = 0x0230 },
@@ -185,10 +185,10 @@ struct angler_sensor_descriptor cityman_imx230_descriptor = {
         },
         .is_init_params_valid = 1,
         .sensor_init_params = {.modes_supported = CAMERA_MODE_2D_B, .position = BACK_CAMERA_B,
-                               .sensor_mount_angle = 270},
-#ifdef CITYMAN_CAMERA_FLASH
+                               .sensor_mount_angle = 90},
+#ifdef TALKMAN_CAMERA_FLASH
         /* Hill on CCI master 0: the daemon dlopens libflash_<name>.so. */
-        .flash_name = CITYMAN_CAMERA_FLASH_NAME,
+        .flash_name = TALKMAN_CAMERA_FLASH_NAME,
         .is_flash_supported = 1,
 #else
         .is_flash_supported = 0,
@@ -206,7 +206,7 @@ struct angler_sensor_descriptor cityman_imx230_descriptor = {
      */
     .lens = {.focal_length = 4.26f, .pixel_pitch = 1.12f, .f_number = 1.9f,
              .sensing_method = 1, .crop_factor = 1.0f,
-#ifdef CITYMAN_CAMERA_AF
+#ifdef TALKMAN_CAMERA_AF
              /* Provisional (metres): replace with the NVM macro distance. */
              .minimum_focus_distance = 0.1f,
 #endif
@@ -228,14 +228,14 @@ struct angler_sensor_descriptor cityman_imx230_descriptor = {
     .group_off = SETTING(hold_off, MSM_CAMERA_I2C_BYTE_DATA, 0),
     .init = {.entries = {
         SETTING(reset, MSM_CAMERA_I2C_BYTE_DATA, 20),
-#ifdef CITYMAN_CAMERA_NUBIA24
+#ifdef TALKMAN_CAMERA_NUBIA24
         SETTING(nubia24_init, MSM_CAMERA_I2C_BYTE_DATA, 0),
     }, .count = 2},
 #else
         SETTING(prologue, MSM_CAMERA_I2C_WORD_DATA, 0),
         SETTING(smia_idle, MSM_CAMERA_I2C_BYTE_DATA, 0),
         SETTING(lane_order, MSM_CAMERA_I2C_BYTE_DATA, 0),
-#ifdef CITYMAN_CAMERA_LUMIA20
+#ifdef TALKMAN_CAMERA_LUMIA20
         SETTING(lumia20_frame, MSM_CAMERA_I2C_BYTE_DATA, 0),
     }, .count = 5},
 #else
@@ -248,7 +248,7 @@ struct angler_sensor_descriptor cityman_imx230_descriptor = {
      * 30 fps at full size), and otherwise takes the smallest mode that is
      * large enough with a maximum fps in [requested, requested + 20).
      */
-#ifdef CITYMAN_CAMERA_LUMIA20_BINNED
+#ifdef TALKMAN_CAMERA_LUMIA20_BINNED
     .resolutions = {.entries = {SETTING(lumia20_full, MSM_CAMERA_I2C_BYTE_DATA, 0),
                                 SETTING(lumia20_binned, MSM_CAMERA_I2C_BYTE_DATA, 0)}, .count = 2},
 #else
@@ -258,7 +258,7 @@ struct angler_sensor_descriptor cityman_imx230_descriptor = {
     .modes = {.entries = {{.width = PROFILE_WIDTH, .height = PROFILE_HEIGHT, .line_length = LINE_PIXELS,
         .frame_length = PROFILE_FRAME_LINES, .vt_pixel_clock = PROFILE_VT_CLOCK, .output_pixel_clock = PROFILE_OUTPUT_CLOCK,
         .binning_factor = PROFILE_BINNING, .minimum_fps = PROFILE_MIN_FPS, .maximum_fps = PROFILE_MAX_FPS, .kind = 1},
-#ifdef CITYMAN_CAMERA_LUMIA20_BINNED
+#ifdef TALKMAN_CAMERA_LUMIA20_BINNED
         /* Same clocks as mode 0: only the geometry and frame length differ. */
         {.width = PROFILE_BINNED_WIDTH, .height = PROFILE_BINNED_HEIGHT, .line_length = LINE_PIXELS,
          .frame_length = PROFILE_BINNED_FRAME_LINES, .vt_pixel_clock = PROFILE_VT_CLOCK,
@@ -268,14 +268,14 @@ struct angler_sensor_descriptor cityman_imx230_descriptor = {
     }, .count = PROFILE_MODES},
     /* One CSI record per mode; both modes share the link rate and settle. */
     .csi = {.entries = {CSI_PARAMS,
-#ifdef CITYMAN_CAMERA_LUMIA20_BINNED
+#ifdef TALKMAN_CAMERA_LUMIA20_BINNED
                         CSI_PARAMS,
 #endif
     }, .count = PROFILE_MODES},
     .crops = {.count = PROFILE_MODES},
     /* ABI-compatible ISP seed only; these are not IMX230/Lumia calibrations. */
     .tuning = {.entries = {TUNING_NAMES,
-#ifdef CITYMAN_CAMERA_LUMIA20_BINNED
+#ifdef TALKMAN_CAMERA_LUMIA20_BINNED
                            TUNING_NAMES,
 #endif
     }, .count = PROFILE_MODES},
@@ -285,5 +285,5 @@ struct angler_sensor_descriptor cityman_imx230_descriptor = {
 
 __attribute__((visibility("default"))) void *sensor_open_lib(void)
 {
-    return &cityman_imx230_descriptor;
+    return &talkman_imx230_descriptor;
 }

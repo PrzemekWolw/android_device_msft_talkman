@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#define LOG_TAG "android.hardware.thermal-service.cityman"
+#define LOG_TAG "android.hardware.thermal-service.talkman"
 
 #include <android-base/logging.h>
 #include <android/binder_manager.h>
@@ -22,7 +22,7 @@
 
 #include "Thermal.h"
 
-using aidl::android::hardware::thermal::impl::cityman::Thermal;
+using aidl::android::hardware::thermal::impl::talkman::Thermal;
 
 int main() {
     android::base::InitLogging(nullptr, android::base::LogdLogger(android::base::SYSTEM));

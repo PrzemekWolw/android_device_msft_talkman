@@ -1,4 +1,4 @@
-# AIDL thermal HAL (thermal-aidl/, android.hardware.thermal-service.cityman).
+# AIDL thermal HAL (thermal-aidl/, android.hardware.thermal-service.talkman).
 # The domain and its exec type come from system/sepolicy/vendor. It only reads
 # the thermal zones (/sys/class/thermal -> /sys/devices/virtual/thermal,
 # labelled sysfs_thermal in genfs_contexts); thermal-engine does the writes.

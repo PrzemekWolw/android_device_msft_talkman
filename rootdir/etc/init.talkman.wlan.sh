@@ -11,7 +11,7 @@
 # read-only by fstab; with no usable DPP, use a random locally administered
 # address kept in /persist so it stays the same across boots.
 #
-# usage: init.cityman.wlan.sh [<persist dir> [<DPP QCOM dir>] noload]
+# usage: init.talkman.wlan.sh [<persist dir> [<DPP QCOM dir>] noload]
 #        (arguments only for tests; init runs it without any)
 
 PERSIST=${1:-/persist}
@@ -20,7 +20,7 @@ WMAC=$PERSIST/wlan_mac.bin
 BDADDR=$PERSIST/bdaddr.txt
 
 say() {
-	{ echo "cityman-wlan: $*" > /dev/kmsg; } 2>/dev/null || echo "cityman-wlan: $*"
+	{ echo "talkman-wlan: $*" > /dev/kmsg; } 2>/dev/null || echo "talkman-wlan: $*"
 }
 
 # <file> <offset> <count>: bytes as uppercase hex, no separators

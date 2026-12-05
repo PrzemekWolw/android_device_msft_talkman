@@ -15,7 +15,7 @@ modem_state() {
 }
 
 msg() {
-    echo "CitymanModem: $1" > /dev/kmsg
+    echo "TalkmanModem: $1" > /dev/kmsg
 }
 
 attempt=0
@@ -56,7 +56,7 @@ if [ "$attempt" -gt 1 ]; then
     sleep 2
     setprop ctl.restart netmgrd
     setprop ctl.restart vendor.ril-daemon
-    setprop ctl.restart cityman-uim-bootstrap
+    setprop ctl.restart talkman-uim-bootstrap
     msg "restarted qmuxd, netmgrd, rild and the UIM bootstrap"
 fi
 

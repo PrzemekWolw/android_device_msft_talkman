@@ -2,11 +2,11 @@
 
 The Lumia 950 XL rear LEDs are driven by the same "Hill" three-channel flash
 IC as the Lumia 950: 8-bit address 0x60 on CCI master 0, ID register 0x00 =
-0x16. They are not on PMI8994: in the cityman DSDT the rear flash (`FLSH`,
+0x16. They are not on PMI8994: in the talkman DSDT the rear flash (`FLSH`,
 `QCOM244B`) has no resource, and PMI8994's flash block (peripheral 0xd300,
 interrupts 0xe9e/0xe9f) belongs to `FLHT`, the tertiary flash that follows
 the iris camera (`CAMT`). See the kernel's
-`arch/arm64/boot/dts/mmo/common/camera-cityman.dtsi`.
+`arch/arm64/boot/dts/mmo/common/camera-talkman.dtsi`.
 
 ## How the flash is reached
 
@@ -33,14 +33,14 @@ point is already Hill's (`rear-tuning/chromatix/gen-chromatix-c.py`).
 
 ## Build switch
 
-`CITYMAN_CAMERA_FLASH` (default `true`, inside
-`CITYMAN_CAMERA_SMIA_EXPERIMENTAL`) installs `libflash_hill` and makes the
+`TALKMAN_CAMERA_FLASH` (default `true`, inside
+`TALKMAN_CAMERA_SMIA_EXPERIMENTAL`) installs `libflash_hill` and makes the
 sensor library declare the flash. `false` restores the previous behaviour
 (no flash). Either way works with a kernel without the Hill node: the
 kernel then reports no flash subdev for the sensor and the daemon does not
 load the library.
 
-## Not verified on the cityman
+## Not verified on the talkman
 
 - that the part at 0x60 on CCI master 0 answers 0x16 (the kernel checks and
   logs `msm_flash: id 0x16 at 8-bit 0x60 on cci master 0`, otherwise it

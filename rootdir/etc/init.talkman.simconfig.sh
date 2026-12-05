@@ -24,4 +24,4 @@ RM-1116|RM-1118)
 	;;
 esac
 
-log -t cityman-simconfig "model ${model:-unknown}, multisim '$(getprop persist.radio.multisim.config)'"
+log -t talkman-simconfig "model ${model:-unknown}, multisim '$(getprop persist.radio.multisim.config)'"

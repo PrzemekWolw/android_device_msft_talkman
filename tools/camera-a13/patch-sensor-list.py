@@ -3,7 +3,7 @@
 """Patch the private daemon sensor list to probe libmmcamera_vs6955.so.
 
 The daemon list is a compiled string array in the proprietary
-libmmcamera2_sensor_modules.so. `imx258` is unused on Cityman; replacing it
+libmmcamera2_sensor_modules.so. `imx258` is unused on Talkman; replacing it
 with `vs6955` (same length) makes the daemon probe the front plugin without
 changing any offsets. Input and output are private and stay outside Git.
 """

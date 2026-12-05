@@ -14,15 +14,15 @@
 // limitations under the License.
 //
 
-// AIDL thermal HAL (android.hardware.thermal V3) for cityman. It only reports
+// AIDL thermal HAL (android.hardware.thermal V3) for talkman. It only reports
 // temperatures and throttling levels to the framework; the mitigation itself
 // stays with thermal-engine and the kernel KTM.
 cc_binary {
-    name: "android.hardware.thermal-service.cityman",
+    name: "android.hardware.thermal-service.talkman",
     relative_install_path: "hw",
     vendor: true,
-    init_rc: ["android.hardware.thermal-service.cityman.rc"],
-    vintf_fragments: ["android.hardware.thermal-service.cityman.xml"],
+    init_rc: ["android.hardware.thermal-service.talkman.rc"],
+    vintf_fragments: ["android.hardware.thermal-service.talkman.xml"],
     srcs: [
         "service.cpp",
         "Thermal.cpp",

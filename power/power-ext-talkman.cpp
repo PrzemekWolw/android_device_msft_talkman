@@ -15,7 +15,7 @@
  */
 
 /*
- * Cityman (MSM8994) extension of the QTI power HAL
+ * Talkman (MSM8994) extension of the QTI power HAL
  * (vendor/qcom/opensource/power, android.hardware.power-service-qti).
  *
  * The HAL sends interaction and launch boosts through perf_hint(), which the
@@ -38,7 +38,7 @@
  * this same translation unit to replace the weak defaults of power-common.c.
  */
 
-#define LOG_TAG "QTI PowerHAL cityman"
+#define LOG_TAG "QTI PowerHAL talkman"
 
 #include <errno.h>
 #include <fcntl.h>
@@ -89,7 +89,7 @@ constexpr int kBigMaxFreq1440 = 0x230E;    /* CPU4 (A57 cluster) max 1440 MHz */
 
 /*
  * Performance profiles, numbered as the LineageOS power HAL profiles. The
- * profile comes from persist.vendor.power.profile (CitymanParts, in Settings
+ * profile comes from persist.vendor.power.profile (TalkmanParts, in Settings
  * > Battery and Quick Settings); Battery Saver (Mode::LOW_POWER) forces
  * power save while it is on.
  */
@@ -114,7 +114,7 @@ constexpr int kProfileRetries = 20;
 constexpr long kProfileRetryNs = 500000000L;
 
 /*
- * HMP default written by init.cityman.power.sh (downmigrate 85). The kernel
+ * HMP default written by init.talkman.power.sh (downmigrate 85). The kernel
  * rejects a sched_downmigrate above sched_upmigrate, so the migration locks
  * are taken and released one at a time, in an order that is valid from any
  * consistent default pair: when a lock lowers the values, upmigrate is

@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /*
- * SKELETON ONLY - Lumia 950 XL (Cityman) front camera, ST VS6955CA.
+ * SKELETON ONLY - Lumia 950 XL (Talkman) front camera, ST VS6955CA.
  *
  * Wiring from the Lumia ACPI DSDT (CAMF / QCOM2439) and the current
  * Android device tree node qcom,camera@1:
@@ -27,14 +27,14 @@
  * Android.mk; the vendor.camera.front.* properties override them when the
  * daemon loads this module (sensor_open_lib), so a daemon restart is enough.
  */
-#ifndef CITYMAN_FRONT_BLUE_GAIN
-#define CITYMAN_FRONT_BLUE_GAIN 0x0159     /* 1.35x, 503c139 */
+#ifndef TALKMAN_FRONT_BLUE_GAIN
+#define TALKMAN_FRONT_BLUE_GAIN 0x0159     /* 1.35x, 503c139 */
 #endif
-#ifndef CITYMAN_FRONT_CCM_DEFAULT
-#define CITYMAN_FRONT_CCM_DEFAULT "swarc"
+#ifndef TALKMAN_FRONT_CCM_DEFAULT
+#define TALKMAN_FRONT_CCM_DEFAULT "swarc"
 #endif
-#ifndef CITYMAN_FRONT_HAVE_COMMON
-#define CITYMAN_FRONT_HAVE_COMMON 0        /* libchromatix_vs6955_common built */
+#ifndef TALKMAN_FRONT_HAVE_COMMON
+#define TALKMAN_FRONT_HAVE_COMMON 0        /* libchromatix_vs6955_common built */
 #endif
 
 #define COUNT(a) (sizeof(a) / sizeof((a)[0]))
@@ -60,14 +60,14 @@ static struct msm_camera_i2c_reg_array stream_on[] = {
     {0x0204, 0x00, 0}, {0x0205, 0x00, 0},   /* 1x gain */
     /*
      * Digital gains per channel (Gr, R, B, Gb; 0x0100 = 1.0): blue at 1.35x
-     * by default (CITYMAN_FRONT_BLUE_GAIN, vendor.camera.front.blue_gain).
+     * by default (TALKMAN_FRONT_BLUE_GAIN, vendor.camera.front.blue_gain).
      * The borrowed IMX179 chromatix left a yellow cast; measured on the
      * phone, 1.20x was still warm, 1.35x gave a neutral white wall and
      * 1.50x turned blue. This stands in for a VS6955 AWB calibration.
      */
     {0x020e, 0x01, 0}, {0x020f, 0x00, 0}, {0x0210, 0x01, 0}, {0x0211, 0x00, 0},
-    {0x0212, (CITYMAN_FRONT_BLUE_GAIN >> 8) & 0xff, 0},
-    {0x0213, CITYMAN_FRONT_BLUE_GAIN & 0xff, 0},
+    {0x0212, (TALKMAN_FRONT_BLUE_GAIN >> 8) & 0xff, 0},
+    {0x0213, TALKMAN_FRONT_BLUE_GAIN & 0xff, 0},
     {0x0214, 0x01, 0}, {0x0215, 0x00, 0},
     {0x0104, 0, 0},
     {0x0114, 1, 0},   /* two MIPI lanes */
@@ -148,7 +148,7 @@ static int32_t vs6955_fill_exposure(uint32_t gain, uint32_t digital_gain,
     return 0;
 }
 
-struct angler_sensor_descriptor cityman_vs6955_descriptor = {
+struct angler_sensor_descriptor talkman_vs6955_descriptor = {
     .slave = {
         .sensor_name = "vs6955", .camera_id = CAMERA_1, .slave_addr = 0x20,
         .i2c_freq_mode = I2C_STANDARD_MODE, .addr_type = MSM_CAMERA_I2C_WORD_ADDR,
@@ -322,15 +322,15 @@ static int front_ccm_set(const char *v)
 
 __attribute__((visibility("default"))) void *sensor_open_lib(void)
 {
-    const char **names = cityman_vs6955_descriptor.tuning.entries[0].names;
+    const char **names = talkman_vs6955_descriptor.tuning.entries[0].names;
     char value[92] = {0};
     unsigned long v;
-    int set = front_ccm_set(CITYMAN_FRONT_CCM_DEFAULT);
-    int common = CITYMAN_FRONT_HAVE_COMMON;
+    int set = front_ccm_set(TALKMAN_FRONT_CCM_DEFAULT);
+    int common = TALKMAN_FRONT_HAVE_COMMON;
 
     /*
      * vendor.camera.front.blue_gain: digital gain of the blue channel,
-     * 0x100 = 1.0x (decimal or 0x hex). Default CITYMAN_FRONT_BLUE_GAIN.
+     * 0x100 = 1.0x (decimal or 0x hex). Default TALKMAN_FRONT_BLUE_GAIN.
      */
     if (front_prop_num("vendor.camera.front.blue_gain", &v))
         front_set_blue_gain(v);
@@ -340,17 +340,17 @@ __attribute__((visibility("default"))) void *sensor_open_lib(void)
     if (set < 0) set = 0;
     /*
      * vendor.camera.front.common: imx179 (the vendor blob, donor black
-     * level) or vs6955 (CITYMAN_CAMERA_FRONT_BLACK, only if it was built).
+     * level) or vs6955 (TALKMAN_CAMERA_FRONT_BLACK, only if it was built).
      */
     value[0] = 0;
     if (__system_property_get("vendor.camera.front.common", value) > 0) {
         if (front_streq(value, "imx179")) common = 0;
-        else if (front_streq(value, "vs6955") && CITYMAN_FRONT_HAVE_COMMON) common = 1;
+        else if (front_streq(value, "vs6955") && TALKMAN_FRONT_HAVE_COMMON) common = 1;
     }
     names[0] = common ? "libchromatix_vs6955_common.so" : "libchromatix_imx179_liteon_common.so";
     names[1] = front_ccm_sets[set].chx[0];
     names[2] = front_ccm_sets[set].chx[0];
     names[3] = front_ccm_sets[set].chx[1];
     names[4] = front_ccm_sets[set].chx[2];
-    return &cityman_vs6955_descriptor;
+    return &talkman_vs6955_descriptor;
 }

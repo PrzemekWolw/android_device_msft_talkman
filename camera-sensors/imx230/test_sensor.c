@@ -84,7 +84,7 @@ static int check_mode(struct angler_sensor_descriptor *d, unsigned int m)
     REQUIRE(x_range == mode->width * binning && y_range == mode->height * binning);
     REQUIRE(read_word(out.reg_setting, out.size, 0x040c) == mode->width);
     REQUIRE(read_word(out.reg_setting, out.size, 0x040e) == mode->height);
-#ifndef CITYMAN_CAMERA_NUBIA24
+#ifndef TALKMAN_CAMERA_NUBIA24
     /* Vendor mirrors of the Lumia/SMIA tables: analog width, output height. */
     REQUIRE(read_word(out.reg_setting, out.size, 0x3a23) == x_range);
     REQUIRE(read_word(out.reg_setting, out.size, 0x3a25) == mode->height);
@@ -117,7 +117,7 @@ int run_tests(void)
     uint32_t expected[] = {0, 256, 384, 448, 448};
     unsigned int i, j;
     int smia_idle_seen = 0, failed;
-    REQUIRE(d == &cityman_imx230_descriptor);
+    REQUIRE(d == &talkman_imx230_descriptor);
     REQUIRE(d->modes.count == PROFILE_MODES && d->resolutions.count == PROFILE_MODES &&
             d->csi.count == PROFILE_MODES && d->crops.count == PROFILE_MODES &&
             d->tuning.count == PROFILE_MODES);
@@ -198,7 +198,7 @@ int run_tests(void)
         REQUIRE(d->modes.entries[0].maximum_fps < 30.0f);
     }
     REQUIRE(d->slave.power_setting_array.power_setting_a[5].config_val == PROFILE_MCLK);
-#ifdef CITYMAN_CAMERA_NUBIA24
+#ifdef TALKMAN_CAMERA_NUBIA24
     out = d->init.entries[d->init.count - 1];
     REQUIRE(out.size == 413 && d->resolutions.entries[0].size == 173);
     out = d->resolutions.entries[0];

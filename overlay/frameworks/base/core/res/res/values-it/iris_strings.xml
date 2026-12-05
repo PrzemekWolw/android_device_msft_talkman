@@ -14,7 +14,7 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
-<!-- cityman: errori, messaggi di aiuto, richiesta biometrica e notifiche parlano di iride.
+<!-- talkman: errori, messaggi di aiuto, richiesta biometrica e notifiche parlano di iride.
      face_acquired_vendor è in iris_face_strings.xml. -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 

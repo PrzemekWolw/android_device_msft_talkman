@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
-#ifndef CITYMAN_IMX230_PROFILE_H
-#define CITYMAN_IMX230_PROFILE_H
+#ifndef TALKMAN_IMX230_PROFILE_H
+#define TALKMAN_IMX230_PROFILE_H
 
-#ifdef CITYMAN_CAMERA_NUBIA24
+#ifdef TALKMAN_CAMERA_NUBIA24
 #define PROFILE_NAME "nubia24"
 #define PROFILE_WIDTH 5344u
 #define PROFILE_HEIGHT 4016u
@@ -17,7 +17,7 @@
 #define PROFILE_SETTLE 27
 #define PROFILE_CIDS 3
 #define PROFILE_MODE nubia24_mode0
-#elif defined(CITYMAN_CAMERA_LUMIA20)
+#elif defined(TALKMAN_CAMERA_LUMIA20)
 #define PROFILE_NAME "lumia20"
 #define PROFILE_WIDTH 5344u
 #define PROFILE_HEIGHT 3744u
@@ -52,9 +52,9 @@
 #define PROFILE_MODE smia_mode4
 #endif
 
-#ifdef CITYMAN_CAMERA_LUMIA20_BINNED
-#ifndef CITYMAN_CAMERA_LUMIA20
-#error "CITYMAN_CAMERA_LUMIA20_BINNED needs the lumia20 profile"
+#ifdef TALKMAN_CAMERA_LUMIA20_BINNED
+#ifndef TALKMAN_CAMERA_LUMIA20
+#error "TALKMAN_CAMERA_LUMIA20_BINNED needs the lumia20 profile"
 #endif
 /*
  * Second mode, opt-in (LUMIA20-BINNED.md): 2x2 binning of the full lumia20

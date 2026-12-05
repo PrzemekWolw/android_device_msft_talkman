@@ -1,10 +1,10 @@
 /*
- * Cityman (Lumia 950 XL) rear lens actuator library.
+ * Talkman (Lumia 950 XL) rear lens actuator library.
  *
  * Taken from hraj9258's talkman port (Himanshu Raj,
  * gitlab.com/hraj9258/android_device_msft_talkman, lineage-18.1-talkman,
  * camera/sensors/imx230/actuator_lib_talkman.c). The rear module and its lens
- * controller are the same on the 950 and the 950 XL. Changes for cityman: the
+ * controller are the same on the 950 and the 950 XL. Changes for talkman: the
  * library name and the lens positions, which come from this phone's module
  * NVM (dumps/af-diag-20261027, decoded with the same running sums):
  *   far end 626, infinity 909, mid 1178, near end 1452.
@@ -87,8 +87,8 @@
 #define I2C_OP_WRITE        0
 #define I2C_OP_POLL         1
 
-#ifndef CITYMAN_CAMERA_OIS
-#define CITYMAN_CAMERA_OIS  1
+#ifndef TALKMAN_CAMERA_OIS
+#define TALKMAN_CAMERA_OIS  1
 #endif
 /* Windows waits at most 100 x 1 ms for 0x0524 after each OIS mode write. */
 #define OIS_SETTLE_MS       100
@@ -166,7 +166,7 @@
  * Measure it by focusing on a target at a known distance and reading the code
  * back: code(u) = 900 + (f*u/(u-f) - f) / um_per_code.
  */
-/* cityman module NVM; the talkman module read 654 / 900 / 1149 / 1437 */
+/* talkman module NVM; the talkman module read 654 / 900 / 1149 / 1437 */
 #define LENS_POS_PARK       626
 #define LENS_POS_INFINITY   909
 #define LENS_POS_MID        1178
@@ -252,9 +252,9 @@ struct actuator_driver_params {
 #define DAMP5 { DAMP, DAMP, DAMP, DAMP, DAMP }
 #define DAMP40 { DAMP5, DAMP5, DAMP5, DAMP5, DAMP5, DAMP5, DAMP5, DAMP5 }
 
-static struct actuator_driver_params cityman_actuator = {
+static struct actuator_driver_params talkman_actuator = {
     .vendor            = "microsoft",
-    .part              = "cityman",
+    .part              = "talkman",
     .id                = 1,
     .i2c_addr          = LENS_I2C_ADDR,
     .i2c_data_type     = I2C_BYTE,
@@ -282,7 +282,7 @@ static struct actuator_driver_params cityman_actuator = {
           .hw_mask = 0x000000ffu, .hw_shift = 0,
           .addr_type = I2C_WORD, .data_type = I2C_BYTE },
     },
-#if CITYMAN_CAMERA_OIS
+#if TALKMAN_CAMERA_OIS
     /*
      * The lens controller at 0x7C also runs the OIS.  These are the Windows
      * sequences from the module calibration 0AEACA05.dcc (blocks 0x18 "OIS
@@ -331,5 +331,5 @@ static struct actuator_driver_params cityman_actuator = {
 
 void *actuator_driver_open_lib(void)
 {
-    return &cityman_actuator;
+    return &talkman_actuator;
 }

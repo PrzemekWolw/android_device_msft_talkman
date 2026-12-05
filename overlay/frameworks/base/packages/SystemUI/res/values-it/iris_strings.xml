@@ -14,7 +14,7 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
-<!-- cityman: schermata di blocco, bouncer e richiesta biometrica parlano di iride invece che di volto. -->
+<!-- talkman: schermata di blocco, bouncer e richiesta biometrica parlano di iride invece che di volto. -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
     <!-- Richiesta biometrica -->

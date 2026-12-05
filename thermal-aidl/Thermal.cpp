@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-#define LOG_TAG "android.hardware.thermal-service.cityman"
+#define LOG_TAG "android.hardware.thermal-service.talkman"
 
 #include "Thermal.h"
 
@@ -36,7 +36,7 @@ namespace android {
 namespace hardware {
 namespace thermal {
 namespace impl {
-namespace cityman {
+namespace talkman {
 
 using ndk::ScopedAStatus;
 
@@ -51,8 +51,8 @@ constexpr auto kShutdownConfirm = std::chrono::milliseconds(1500);
 constexpr float kMinValid = -50.0f;
 constexpr float kMaxValid = 150.0f;
 
-// Levels follow configs/thermal-engine-cityman.conf and the kernel KTM limits
-// (cityman-thermal.dtsi): thermal-engine and the kernel do the throttling,
+// Levels follow configs/thermal-engine-talkman.conf and the kernel KTM limits
+// (talkman-thermal.dtsi): thermal-engine and the kernel do the throttling,
 // these values only tell the framework how far along they are.
 // Index: NONE, LIGHT, MODERATE, SEVERE, CRITICAL, EMERGENCY, SHUTDOWN.
 //
@@ -435,7 +435,7 @@ void Thermal::pollLoop() {
 }
 
 binder_status_t Thermal::dump(int fd, const char** /* args */, uint32_t /* numArgs */) {
-    std::string out = "cityman thermal HAL (reporting only; thermal-engine/KTM throttle)\n";
+    std::string out = "talkman thermal HAL (reporting only; thermal-engine/KTM throttle)\n";
     {
         std::lock_guard<std::mutex> lock(sensors_mutex_);
         for (const auto& sensor : sensors_) {
@@ -454,7 +454,7 @@ binder_status_t Thermal::dump(int fd, const char** /* args */, uint32_t /* numAr
     return STATUS_OK;
 }
 
-}  // namespace cityman
+}  // namespace talkman
 }  // namespace impl
 }  // namespace thermal
 }  // namespace hardware

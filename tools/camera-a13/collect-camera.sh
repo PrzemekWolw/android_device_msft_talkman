@@ -5,8 +5,8 @@ serial=${1:?usage: collect-camera.sh ADB_SERIAL NEW_PRIVATE_OUTPUT}
 out=$(realpath -m "${2:?supply a new private output directory}")
 [[ ! -e "$out" ]] || { echo 'Output already exists' >&2; exit 1; }
 adb=(adb -s "$serial")
-[[ $(timeout 10 "${adb[@]}" shell getprop ro.product.device | tr -d '\r') == cityman ]] || {
-    echo 'The selected device is not Cityman' >&2; exit 1;
+[[ $(timeout 10 "${adb[@]}" shell getprop ro.product.device | tr -d '\r') == talkman ]] || {
+    echo 'The selected device is not Talkman' >&2; exit 1;
 }
 mkdir -p "$out"
 capture() {

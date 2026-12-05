@@ -69,9 +69,9 @@ python3 generate-registers.py KERNEL_REPO --check
 ```
 
 All fixture binaries, executables, generated logs and outputs stay outside Git.
-Both scripts also take `CITYMAN_CAMERA_SENSOR_PROFILE=lumia20` (with
-`CITYMAN_CAMERA_LUMIA20_DCC`) and the opt-in second mode,
-`CITYMAN_CAMERA_LUMIA20_BINNED=true`; `test-consumer.sh` then also runs the
+Both scripts also take `TALKMAN_CAMERA_SENSOR_PROFILE=lumia20` (with
+`TALKMAN_CAMERA_LUMIA20_DCC`) and the opt-in second mode,
+`TALKMAN_CAMERA_LUMIA20_BINNED=true`; `test-consumer.sh` then also runs the
 daemon's own `sensor_pick_resolution`. See [`LUMIA20-BINNED.md`](LUMIA20-BINNED.md).
 
 ### Recorded result (2026-10-26)
@@ -87,7 +87,7 @@ These wire formats are documented in AOSP bionic's
 
 Build input revisions: device `4b6259b`, kernel `dbef37116b8`, vendor `8e70346`.
 Private evidence is under `builds/smia-module-a13-20261026` in the surrounding
-project and `android-cityman/camera-a13-hal-20261026` in the parent workspace.
+project and `android-talkman/camera-a13-hal-20261026` in the parent workspace.
 These results do not imply a phone preview or photo.
 
 ## Sensor behavior
@@ -120,12 +120,12 @@ rails and reset/MCLK use ordinary balanced kernel power steps.
 - No phone preview, saved image, power-cycle or sustained streaming is verified.
 - Existing angler IMX377 chromatix names are an ABI-compatible ISP seed, **not
   Lumia/IMX230 tuning**. Optical metadata and black level are provisional;
-  colour, 3A quality and optical/exposure limits need Cityman calibration.
+  colour, 3A quality and optical/exposure limits need Talkman calibration.
 - No front, AF/OIS, flash, HDR, PDAF, test patterns, embedded-data stream or
   full-resolution mode is advertised. These require their own implementation.
 - The descriptor's disabled extension slots are not claimed to implement the
   whole proprietary SDK. Other daemon versions must not be assumed compatible.
-- Product installation is gated by `CITYMAN_CAMERA_SMIA_EXPERIMENTAL=true`.
+- Product installation is gated by `TALKMAN_CAMERA_SMIA_EXPERIMENTAL=true`.
   The module is always explicitly buildable as `libmmcamera_imx230`.
 - Hardware testing needs a kernel/vendor/HAL package from the Android 13 camera
   branches, fresh backup/hashes and coordination with the owner's reboot work.
@@ -139,7 +139,7 @@ rails and reset/MCLK use ordinary balanced kernel power steps.
   Source `smia65pp_modes.h` SHA-256
   `744b2e10d70d0da125488df2d9cfe5a503bfaafb79deaffde246c81f479ae317`.
   `generate-registers.py` reproduces the converted arrays and authored default
-  frame/exposure/unity-gain additions. No private Cityman DCC file is included.
+  frame/exposure/unity-gain additions. No private Talkman DCC file is included.
 - archienz, Talkman lane/clock/CCI identification and measurements,
   https://github.com/archienz/android_device_msft_talkman, `e33ff2c731ea`.
 - Google angler factory image OPM7.181205.001, original plugin/consumer used

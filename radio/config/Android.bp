@@ -1,6 +1,6 @@
 cc_binary {
-    name: "android.hardware.radio.config@1.1-service.cityman",
-    init_rc: ["android.hardware.radio.config@1.1-service.cityman.rc"],
+    name: "android.hardware.radio.config@1.1-service.talkman",
+    init_rc: ["android.hardware.radio.config@1.1-service.talkman.rc"],
     relative_install_path: "hw",
     vendor: true,
     srcs: [

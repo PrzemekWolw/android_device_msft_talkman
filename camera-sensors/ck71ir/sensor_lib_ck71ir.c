@@ -1,10 +1,10 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /*
- * SKELETON ONLY - Lumia 950 XL (Cityman) iris camera, test stream.
+ * SKELETON ONLY - Lumia 950 XL (Talkman) iris camera, test stream.
  *
  * Module "Jopo" (Foxconn), Toshiba SMIA sensor, monochrome, IR filter.
  * Wiring from the Lumia ACPI DSDT (CAMT / QCOM2436) and the kernel node
- * qcom,camera@2 of branch test/cityman-iris:
+ * qcom,camera@2 of branch test/talkman-iris:
  *   CSIPHY2 in 2+1 combo mode (PHY lanes 3/4) -> CSID3, one data lane
  *   MCLK1 9.6 MHz, reset GPIO 102, standby/enable GPIO 106
  *   VDIG = PM8994 L3 1.2 V, VANA = L17 2.8 V, VIO = LVS1 1.8 V
@@ -117,11 +117,11 @@ static int32_t ck71ir_fill_exposure(uint32_t gain, uint32_t digital_gain,
     return 0;
 }
 
-struct angler_sensor_descriptor cityman_ck71ir_descriptor = {
+struct angler_sensor_descriptor talkman_ck71ir_descriptor = {
     .slave = {
         /*
          * The HAL matches this name to keep the camera last and hidden
-         * (persist.vendor.camera.cityman.iris). Slave 0x6c on CCI master 0
+         * (persist.vendor.camera.talkman.iris). Slave 0x6c on CCI master 0
          * answers with model 0x0861 at 0x0000 (cci_probe 2, 6/11/2026).
          */
         .sensor_name = "ck71ir", .camera_id = CAMERA_2, .slave_addr = 0x6c,
@@ -258,13 +258,13 @@ __attribute__((visibility("default"))) void *sensor_open_lib(void)
 {
     long v;
     if (iris_prop("vendor.camera.iris.lane_assign", 16, &v))
-        cityman_ck71ir_descriptor.csi.entries[0].csid.lane_assign = (uint16_t)v;
+        talkman_ck71ir_descriptor.csi.entries[0].csid.lane_assign = (uint16_t)v;
     if (iris_prop("vendor.camera.iris.settle", 10, &v))
-        cityman_ck71ir_descriptor.csi.entries[0].phy.settle_cnt = (uint8_t)v;
+        talkman_ck71ir_descriptor.csi.entries[0].phy.settle_cnt = (uint8_t)v;
     if (iris_prop("vendor.camera.iris.lane_mask", 16, &v))
-        cityman_ck71ir_descriptor.csi.entries[0].phy.lane_mask = (uint16_t)v;
+        talkman_ck71ir_descriptor.csi.entries[0].phy.lane_mask = (uint16_t)v;
     if (iris_prop("vendor.camera.iris.combo", 10, &v))
-        cityman_ck71ir_descriptor.csi.entries[0].phy.combo_mode = (uint8_t)v;
+        talkman_ck71ir_descriptor.csi.entries[0].phy.combo_mode = (uint8_t)v;
     /*
      * vendor.camera.iris.reg = "AAAA=VV[,AAAA=VV...]" (hex): replace the value
      * of a register already in the init or mode table. For bring-up only.
@@ -297,7 +297,7 @@ __attribute__((visibility("default"))) void *sensor_open_lib(void)
     if (iris_prop("vendor.camera.iris.standby", 10, &v)) {
         unsigned i;
         struct msm_sensor_power_setting_array *a =
-            &cityman_ck71ir_descriptor.slave.power_setting_array;
+            &talkman_ck71ir_descriptor.slave.power_setting_array;
         for (i = 0; i < a->size; i++)
             if (a->power_setting_a[i].seq_type == SENSOR_GPIO &&
                 a->power_setting_a[i].seq_val == SENSOR_GPIO_STANDBY)
@@ -307,5 +307,5 @@ __attribute__((visibility("default"))) void *sensor_open_lib(void)
                 a->power_down_setting_a[i].seq_val == SENSOR_GPIO_STANDBY)
                 a->power_down_setting_a[i].config_val = v ? GPIO_OUT_LOW : GPIO_OUT_HIGH;
     }
-    return &cityman_ck71ir_descriptor;
+    return &talkman_ck71ir_descriptor;
 }

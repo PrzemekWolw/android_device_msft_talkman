@@ -1680,7 +1680,7 @@
         <ctl name="TAS2552 Input Channel Mux" value="Right" />
         <path name="speaker-gain-default" />
         <!-- The front earpiece (left channel on SLIMBUS_0_RX) is left out:
-             the Cityman ADSP refuses to start SLIMBUS_0_RX, and that also
+             the Talkman ADSP refuses to start SLIMBUS_0_RX, and that also
              stops the loudspeaker stream. -->
     </path>
 

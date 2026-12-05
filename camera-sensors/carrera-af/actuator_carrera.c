@@ -66,7 +66,7 @@ _Static_assert(CARRERA_AF_MACRO_CODE + CARRERA_AF_DAMPING_STEP <= 32767,
                                   CARRERA_AF_MOVE_CMD}}}
 
 __attribute__((visibility("default")))
-struct angler_actuator_driver cityman_carrera_actuator = {
+struct angler_actuator_driver talkman_carrera_actuator = {
     .actuator_params = {
         .module_name = "microsoft",
         .actuator_name = CARRERA_AF_NAME,
@@ -123,5 +123,5 @@ struct angler_actuator_driver cityman_carrera_actuator = {
 __attribute__((visibility("default")))
 void *actuator_driver_open_lib(void)
 {
-    return &cityman_carrera_actuator;
+    return &talkman_carrera_actuator;
 }

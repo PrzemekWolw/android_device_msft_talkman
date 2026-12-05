@@ -28,8 +28,8 @@ using ::android::hardware::Void;
 // the wrapper of the chosen slot acknowledges in kDataAckProp. Those requests
 // use serials from kInternalSerialBase so that their responses are not
 // forwarded to telephony, which never sent them.
-constexpr const char* kDataSlotProp = "vendor.radio.cityman.data_slot";
-constexpr const char* kDataAckProp = "vendor.radio.cityman.data_ack";
+constexpr const char* kDataSlotProp = "vendor.radio.talkman.data_slot";
+constexpr const char* kDataAckProp = "vendor.radio.talkman.data_ack";
 constexpr int32_t kInternalSerialBase = 0x7eda0000;
 // Serial of the setUiccSubscription the wrapper sends itself (Radio::activateUiccSubscription).
 constexpr int32_t kUiccSubscriptionSerial = 0x7edb0001;
@@ -39,7 +39,7 @@ constexpr int32_t kUiccSubscriptionSerial = 0x7edb0001;
 // one: slot 1 and 2 normally, swapped after Android moves the LTE stack to
 // SIM 2. The audio HAL starts the second voice session (VSID 0x10DC1000) when
 // it reads 2; without it calls on the second stack had no audio.
-constexpr const char* kVoiceSlotProp = "vendor.radio.cityman.voice_slot";
+constexpr const char* kVoiceSlotProp = "vendor.radio.talkman.voice_slot";
 // Writes this slot's voice session to kVoiceSlotProp (inCall) or clears it if
 // it holds this slot's session. Dual SIM only.
 void updateVoiceSlot(bool inCall);

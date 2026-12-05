@@ -1,21 +1,21 @@
-# Cityman camera on Android 13
+# Talkman camera on Android 13
 
-This branch starts at `lineage-20-cityman` commit
+This branch starts at `lineage-20-talkman` commit
 `ce7ef2c79eea8a853650399fc4d4f9c45d05514d`. It keeps that tree's source-built
 QCamera2 HAL, Android 13 provider and media interfaces. It does not import the
 Clark HAL or the earlier Android 6 binary wrappers.
 
-The kernel and vendor dependencies both select `lineage-20-cityman-camera`.
+The kernel and vendor dependencies both select `lineage-20-talkman-camera`.
 Those branches are local until explicitly published. Use local worktrees for
 builds in the meantime; fetching these branch names from GitHub will not work.
 
 The camera kernel starts at Android 13 commit `5827d9a6f12` and brings in the
-angler camera driver plus Cityman wiring. The vendor keeps the complete angler
+angler camera driver plus Talkman wiring. The vendor keeps the complete angler
 MSM8994/VFE 4.6 daemon set. It removes the old IMX377-derived IMX230 probe module.
 A new source IMX230 SMIA++ library now lives in `camera-sensors/imx230`.
 It passes ARM32 behavioral and actual angler consumer interoperability tests,
 including the Android-built shared object. Installation remains opt-in through
-`CITYMAN_CAMERA_SMIA_EXPERIMENTAL=true`; no working-camera claim is made yet.
+`TALKMAN_CAMERA_SMIA_EXPERIMENTAL=true`; no working-camera claim is made yet.
 
 ## Sensor integration boundary
 
@@ -49,7 +49,7 @@ establish a specific commercial part number or a working front camera.
 
 ### Latest main-branch hardware results (2026-10-26 evening)
 
-The owner merged the camera work into `lineage-20-cityman` and tested the
+The owner merged the camera work into `lineage-20-talkman` and tested the
 Android 13 v8/v9 builds. The camera worktrees now include device `1f2df92`,
 vendor `257aae2` and kernel `037f8741269`. This includes the 32-bit hwbinder
 provider, `libsensor_vendor` compatibility dependency and the single-rild fix.
@@ -116,7 +116,7 @@ changed during this check.
 Kernel compilation passed (source `d62fca264ee`, image hash in the kernel report).
 The HAL and its three requested interface/JPEG modules also passed an isolated
 Android 13 build, using device `261de03`, kernel `d62fca264ee`, vendor `8e70346`.
-The private build folder is `android-cityman/camera-a13-hal-20261026`; its
+The private build folder is `android-talkman/camera-a13-hal-20261026`; its
 `source-commits.txt`, `build.log` and `camera.SHA256SUMS` identify the inputs
 and outputs. Later changes only improve the build wrapper and documentation.
 
@@ -131,7 +131,7 @@ The owner is handling Android 13 reboot problems independently.
 ### Source module and updated baseline
 
 The kernel and device camera branches were merged with the owner's current
-`lineage-20-cityman`: kernel through `85514ba37fc` (including audio calibration
+`lineage-20-talkman`: kernel through `85514ba37fc` (including audio calibration
 changes) and device through `fb0314c` (including Bluetooth/Wi-Fi/audio changes).
 The source-module build used device `4b6259b`, kernel `dbef37116b8` and vendor
 `8e70346`, with the main ROM tree mounted read-only and a private output.

@@ -7,13 +7,13 @@ vendor=$(realpath "${3:?supply the official angler vendor/lib directory}")
 out=$(realpath -m "${4:?supply a private output directory}")
 mkdir -p "$out"
 profile_flags=()
-case "${CITYMAN_CAMERA_SENSOR_PROFILE:-smia9}" in
+case "${TALKMAN_CAMERA_SENSOR_PROFILE:-smia9}" in
     smia9) ;;
-    nubia24) profile_flags+=(-DCITYMAN_CAMERA_NUBIA24) ;;
-    lumia20) profile_flags+=(-DCITYMAN_CAMERA_LUMIA20) ;;
+    nubia24) profile_flags+=(-DTALKMAN_CAMERA_NUBIA24) ;;
+    lumia20) profile_flags+=(-DTALKMAN_CAMERA_LUMIA20) ;;
     *) echo 'Unsupported sensor profile' >&2; exit 1 ;;
 esac
-[[ ${CITYMAN_CAMERA_LUMIA20_BINNED:-} == true ]] && profile_flags+=(-DCITYMAN_CAMERA_LUMIA20_BINNED)
+[[ ${TALKMAN_CAMERA_LUMIA20_BINNED:-} == true ]] && profile_flags+=(-DTALKMAN_CAMERA_LUMIA20_BINNED)
 check_hash() {
     [[ $(sha256sum "$1" | cut -d' ' -f1) == "$2" ]] || { echo "Unexpected fixture: $1" >&2; exit 1; }
 }
@@ -41,4 +41,4 @@ fi
 status=0
 qemu-arm -cpu max "$out/test_consumer" || status=$?
 [[ $status == 0 ]] || { echo "Real angler consumer test failed: code $status" >&2; exit 1; }
-echo "Real angler consumer: ${CITYMAN_CAMERA_SENSOR_PROFILE:-smia9}, loaded .so, capabilities, modes, Bayer fourcc, I2C, power, CSI and mode pick passed"
+echo "Real angler consumer: ${TALKMAN_CAMERA_SENSOR_PROFILE:-smia9}, loaded .so, capabilities, modes, Bayer fourcc, I2C, power, CSI and mode pick passed"

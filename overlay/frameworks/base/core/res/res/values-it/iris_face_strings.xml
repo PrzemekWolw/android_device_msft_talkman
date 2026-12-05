@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Messaggi del sensore dell'iride (cityman-iris/hal). -->
+<!-- Messaggi del sensore dell'iride (talkman-iris/hal). -->
 <resources>
     <string-array name="face_acquired_vendor">
         <item>Apri gli occhi</item>

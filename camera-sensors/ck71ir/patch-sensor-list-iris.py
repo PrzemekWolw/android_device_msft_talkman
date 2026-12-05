@@ -3,7 +3,7 @@
 """Make the camera daemon probe libmmcamera_ck71ir.so after the front camera.
 
 The daemon's sensor list is a pointer array in the proprietary
-libmmcamera2_sensor_modules.so (file offset 0x37980 in the Cityman copy,
+libmmcamera2_sensor_modules.so (file offset 0x37980 in the Talkman copy,
 nine entries ending ..., "s5k3m2xm", "ov4688", "vs6955"). The daemon probes
 the names in that order and the kernel registers the camera nodes in probe
 order, so the iris must come after vs6955 or it would take HAL id 1.

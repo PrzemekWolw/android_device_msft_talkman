@@ -33,7 +33,7 @@ import os, re, subprocess, sys, struct
 HERE   = os.path.dirname(os.path.abspath(__file__))
 # CHX_DONOR points at the donor libraries when this tree is not inside the
 # Android source tree (a separate worktree, for example).
-DONOR  = os.environ.get("CHX_DONOR") or os.path.normpath(os.path.join(HERE, "../../../../../../vendor/msft/cityman/proprietary/vendor/lib"))
+DONOR  = os.environ.get("CHX_DONOR") or os.path.normpath(os.path.join(HERE, "../../../../../../vendor/msft/talkman/proprietary/vendor/lib"))
 STRUCT_AT = 0x3004        # file offset of the struct; .data is at 0x3000
 
 # The ten names sensor_lib_imx230.c's .chromatix table asks for.
@@ -256,7 +256,7 @@ OVERRIDES.update({
 # Stronger CPP denoise.  The donor's profiles are imx377's noise, and this
 # module is noisier at the same gain: preview and photos showed fine colour
 # grain at every light level.  The scaling is the one tested on this phone with
-# the Android 13 cityman camera (luma x1.4, chroma x1.6, every trigger entry):
+# the Android 13 talkman camera (luma x1.4, chroma x1.6, every trigger entry):
 # grain gone without visible loss of detail.  Relative, so the donor's shape
 # across wavelet levels and gains survives.
 def wnr_scale(k):
@@ -450,9 +450,9 @@ def check_flux(cls, data):
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "verify"
-    # cityman: data/chx_common.inc is the talkman port's file as shipped.  Its
+    # talkman: data/chx_common.inc is the talkman port's file as shipped.  Its
     # lens rolloff mesh (struct 0x8bc8..0xa768) differs from the angler donor
-    # in vendor/msft/cityman, and the rear colours were confirmed on the phone
+    # in vendor/msft/talkman, and the rear colours were confirmed on the phone
     # with it, so regenerate selectively instead of overwriting it.
     only = sys.argv[2] if len(sys.argv) > 2 else ""
     seen, rc = {}, 0

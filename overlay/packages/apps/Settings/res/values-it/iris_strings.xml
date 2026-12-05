@@ -14,7 +14,7 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
-<!-- cityman: lo scanner dell'iride è esposto come sensore del volto IR debole (classe 2).
+<!-- talkman: lo scanner dell'iride è esposto come sensore del volto IR debole (classe 2).
      Queste stringhe rinominano lo Sblocco con il Volto in Sblocco con l'iride.
      Le stringhe di res-product mantengono product="default". -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">

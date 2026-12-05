@@ -4,13 +4,13 @@
  * library data (the object returned by actuator_driver_open_lib()).
  *
  * The offsets were measured on the vendor reference
- * libactuator_lc898212xd.so (Nexus 5X blob shipped in vendor_msft_cityman,
+ * libactuator_lc898212xd.so (Nexus 5X blob shipped in vendor_msft_talkman,
  * .data at 0x4000, object at 0x4004, size 0x1084) and are asserted below.
  * Kernel-facing records come from the GPL kernel SDK header.
  * This is not the Qualcomm proprietary actuator SDK header.
  */
-#ifndef CITYMAN_ANGLER_ACTUATOR_ABI_H
-#define CITYMAN_ANGLER_ACTUATOR_ABI_H
+#ifndef TALKMAN_ANGLER_ACTUATOR_ABI_H
+#define TALKMAN_ANGLER_ACTUATOR_ABI_H
 
 typedef __UINT8_TYPE__ uint8_t;
 typedef __UINT16_TYPE__ uint16_t;

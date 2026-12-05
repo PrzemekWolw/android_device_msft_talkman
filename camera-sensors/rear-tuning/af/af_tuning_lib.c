@@ -13,7 +13,7 @@
 
 #define AF_CAT2(a, b) a##b
 #define AF_CAT(a, b)  AF_CAT2(a, b)
-#define AF_OPEN_LIB   AF_CAT(AF_CAT(cityman_, AF_MODE), _af_algo_open_lib)
+#define AF_OPEN_LIB   AF_CAT(AF_CAT(talkman_, AF_MODE), _af_algo_open_lib)
 
 static struct af_container {
 	void        *self;

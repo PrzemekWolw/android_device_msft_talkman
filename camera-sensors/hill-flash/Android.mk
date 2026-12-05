@@ -1,7 +1,7 @@
 # libflash_hill: the camera daemon's userspace driver for the rear flash IC
 # ("Hill", 8-bit 0x60 on CCI master 0). flash_lib_hill.c is hraj9258's, see
 # README.md. Loaded as libflash_<flash_name>.so from the rear sensor library;
-# installed by device.mk with CITYMAN_CAMERA_FLASH.
+# installed by device.mk with TALKMAN_CAMERA_FLASH.
 LOCAL_PATH := $(call my-dir)
 
 include $(CLEAR_VARS)

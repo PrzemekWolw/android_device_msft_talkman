@@ -102,8 +102,8 @@ Return<void> RadioConfig::getPhoneCapability(int32_t serial) {
 
 // Dual SIM: move mobile data to MODEMID. Each rild instance is reached only
 // through its IRadio wrapper, so the slot goes to the wrappers through
-// vendor.radio.cityman.data_slot: they send setDataAllowed (qcril moves the
-// DDS) and the wrapper of the chosen slot writes vendor.radio.cityman.data_ack
+// vendor.radio.talkman.data_slot: they send setDataAllowed (qcril moves the
+// DDS) and the wrapper of the chosen slot writes vendor.radio.talkman.data_ack
 // once rild accepted it. Wait up to 5 s for that before answering, so that
 // telephony sets up data on the new slot after the switch. Single SIM: there
 // is nothing to switch.
@@ -132,16 +132,16 @@ static void setDataSlot(uint8_t modemId) {
 
     saveStackOrder(modemId);
     snprintf(want, sizeof(want), "%u", modemId);
-    property_set("vendor.radio.cityman.data_slot", want);
+    property_set("vendor.radio.talkman.data_slot", want);
     for (int i = 0; i < 50; ++i) {
-        property_get("vendor.radio.cityman.data_ack", ack, "");
+        property_get("vendor.radio.talkman.data_ack", ack, "");
         if (!strcmp(ack, want)) break;
         usleep(100 * 1000);
     }
 }
 
 // A call is in progress when the radio wrappers have written its voice
-// session to vendor.radio.cityman.voice_slot (dual SIM only). A value left
+// session to vendor.radio.talkman.voice_slot (dual SIM only). A value left
 // there for over 3 hours is taken as stale, so that it cannot hold the data
 // slot for ever.
 static bool callInProgress() {
@@ -149,7 +149,7 @@ static bool callInProgress() {
     char session[PROPERTY_VALUE_MAX];
     struct timespec now;
 
-    property_get("vendor.radio.cityman.voice_slot", session, "0");
+    property_get("vendor.radio.talkman.voice_slot", session, "0");
     clock_gettime(CLOCK_BOOTTIME, &now);
     if (!session[0] || !strcmp(session, "0")) {
         since = 0;

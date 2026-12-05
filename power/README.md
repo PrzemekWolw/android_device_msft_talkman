@@ -1,12 +1,12 @@
-# Power HAL extension (cityman)
+# Power HAL extension (talkman)
 
-`libpower_ext_cityman` is linked into the QTI power HAL
+`libpower_ext_talkman` is linked into the QTI power HAL
 (`vendor/qcom/opensource/power`, `android.hardware.power-service-qti`)
 through the soong config variable `qtipower`/`mode_ext_lib`:
 
 ```make
 # BoardConfig.mk
-$(call soong_config_set,qtipower,mode_ext_lib,libpower_ext_cityman)
+$(call soong_config_set,qtipower,mode_ext_lib,libpower_ext_talkman)
 ```
 
 The QTI HAL sends interaction and launch boosts with `perf_hint()`. The
@@ -17,7 +17,7 @@ boost is a no-op. The extension overrides `power_hint_override()`,
 with the 16-bit MSM8994 perfd opcodes `0xRRVV` (resource `RR`, value `VV`;
 CPU frequencies in units of 100 MHz, rounded by perfd to the cluster table).
 
-| Event | Opcodes | Meaning on cityman | Duration |
+| Event | Opcodes | Meaning on talkman | Duration |
 |---|---|---|---|
 | Interaction (touch) | `0x20C` | A53 min ≥ 1.2 GHz (1248 MHz) | 1.5 s (hint + 0.75 s for long hints) |
 | | `0x1F08` | A57 min ≥ 0.8 GHz (864 MHz) | 0.5 s |
@@ -30,7 +30,7 @@ CPU frequencies in units of 100 MHz, rounded by perfd to the cluster table).
 | Screen off | `0x4E63`, `0x4F5F` | `sched_upmigrate` 99, `sched_downmigrate` 95 | until the screen is on |
 
 Differences from the sources below: the angler interaction boost also took
-`0x2312` (A57 max 1.8 GHz). On cityman `init.cityman.power.sh` caps the A57s
+`0x2312` (A57 max 1.8 GHz). On talkman `init.talkman.power.sh` caps the A57s
 at 1632 MHz and msm_performance can only lower a limit, so it would do
 nothing and is left out. Angler's sustained mode hot-plugged the A57s out
 with `0x3DFF` and capped the GPU through sysfs; the `0x3D` resource is not
@@ -51,13 +51,13 @@ A57s (`sched_boost`) on top of that gained 1 ms at the 90th percentile for
 
 The extension also holds a performance profile, chosen in Settings >
 Battery > Performance profile or with the "Performance" Quick Settings tile
-(app `CitymanParts`, system uid, also in the launcher, repository
-`giannoccarol/android_packages_apps_CitymanParts` at `packages/apps/CitymanParts`). LineageOS 23
+(app `TalkmanParts`, system uid, also in the launcher, repository
+`giannoccarol/android_packages_apps_TalkmanParts` at `packages/apps/TalkmanParts`). LineageOS 23
 no longer has the LineageOS performance profiles (`PerformanceManager` was
 removed from lineage-sdk), so the page is injected into Settings by the
 device app.
 
-| Profile | perf lock (held until the profile changes) | Result on cityman |
+| Profile | perf lock (held until the profile changes) | Result on talkman |
 |---|---|---|
 | Power save (0) | `0x3DFF`, `0x150C` | A57 cluster offline (`online` = `0-3`), A53 max 1248 MHz |
 | Balanced (1, default) | `0x3DFD`, `0x230E` | at most two A57 online, A57 max 1440 MHz |
@@ -84,7 +84,7 @@ device app.
   thermal-engine puts the A57s at 76 °C.
 - Performance holds no lock and leaves the A57 user maximum
   (`scaling_max_freq`) alone: thermal-engine throttles by writing that file
-  (1632 / 1440 / 1248 / 960 MHz from 72 °C, `thermal-engine-cityman.conf`),
+  (1632 / 1440 / 1248 / 960 MHz from 72 °C, `thermal-engine-talkman.conf`),
   so writing it from here would undo a throttle in progress. The A57s run
   up to what thermal-engine allows; the boot script starts them at
   1632 MHz.
@@ -104,7 +104,7 @@ device app.
 Checks: `cat /sys/devices/system/cpu/online`,
 `cat /sys/devices/system/cpu/cpu4/core_ctl/max_cpus`,
 `cat /sys/module/msm_performance/parameters/cpu_max_freq`,
-`getprop vendor.power.profile.active`, `logcat -s "QTI PowerHAL cityman"`.
+`getprop vendor.power.profile.active`, `logcat -s "QTI PowerHAL talkman"`.
 To choose a profile from a shell: `setprop persist.vendor.power.profile 0`
 (1, 2).
 

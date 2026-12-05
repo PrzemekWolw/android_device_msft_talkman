@@ -6,18 +6,18 @@ output=$(realpath -m "${2:?supply a new private build directory}")
 kernel=$(realpath "${3:?supply the Android 13 camera kernel repository}")
 vendor=$(realpath "${4:?supply the Android 13 camera vendor repository}")
 jobs=${5:-6}
-profile=${CITYMAN_CAMERA_SENSOR_PROFILE:-smia9}
+profile=${TALKMAN_CAMERA_SENSOR_PROFILE:-smia9}
 device=$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel)
 [[ "$jobs" =~ ^[1-9][0-9]*$ ]] || { echo 'Invalid job count' >&2; exit 1; }
 [[ ! -e "$output" ]] || { echo 'Output already exists' >&2; exit 1; }
-[[ -d "$los/out/target/product/cityman" ]] || { echo 'Build Cityman once first' >&2; exit 1; }
+[[ -d "$los/out/target/product/talkman" ]] || { echo 'Build Talkman once first' >&2; exit 1; }
 case "$profile" in
     smia9) ;;
-    nubia24) blob=$(realpath "${CITYMAN_CAMERA_NUBIA_SENSOR_BLOB:?supply the pinned private sensor ELF}") ;;
+    nubia24) blob=$(realpath "${TALKMAN_CAMERA_NUBIA_SENSOR_BLOB:?supply the pinned private sensor ELF}") ;;
     *) echo "Unsupported profile: $profile" >&2; exit 1 ;;
 esac
 for repo in "$device" "$kernel" "$vendor"; do
-    [[ $(git -C "$repo" branch --show-current) == lineage-20-cityman-camera ]] || {
+    [[ $(git -C "$repo" branch --show-current) == lineage-20-talkman-camera ]] || {
         echo "Wrong source branch: $repo" >&2; exit 1;
     }
     [[ -z $(git -C "$repo" status --porcelain --untracked-files=normal) ]] || {

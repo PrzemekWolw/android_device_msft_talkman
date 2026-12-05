@@ -162,8 +162,8 @@ PRODUCT_PACKAGES += \
 
 # Radio: IRadio 1.4 / IRadioConfig 1.1 wrappers over rild (radio/README.md)
 PRODUCT_PACKAGES += \
-    android.hardware.radio@1.4-service.cityman \
-    android.hardware.radio.config@1.1-service.cityman
+    android.hardware.radio@1.4-service.talkman \
+    android.hardware.radio.config@1.1-service.talkman
 
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.bt.bdaddr_path=/persist/bdaddr.txt
@@ -175,7 +175,7 @@ PRODUCT_PACKAGES += \
 # Camera
 # Enable in a dedicated camera image after offline ABI checks and phone-test
 # coordination. The module can always be built explicitly with m.
-ifeq ($(CITYMAN_CAMERA_SMIA_EXPERIMENTAL),true)
+ifeq ($(TALKMAN_CAMERA_SMIA_EXPERIMENTAL),true)
 PRODUCT_PACKAGES += libmmcamera_imx230
 # Rear tuning built from C (camera-sensors/rear-tuning, from hraj9258's
 # talkman port): IMX230 chromatix with this module's black levels and colour
@@ -193,39 +193,39 @@ PRODUCT_PACKAGES += \
     libchromatix_imx230_cpp_liveshot
 # The lumia20 profile's second mode: 2672x1872 2x2-binned at 30 fps, picked
 # by the daemon for video (camera-sensors/imx230/LUMIA20-BINNED.md).
-ifeq ($(CITYMAN_CAMERA_SENSOR_PROFILE),lumia20)
-CITYMAN_CAMERA_LUMIA20_BINNED ?= true
+ifeq ($(TALKMAN_CAMERA_SENSOR_PROFILE),lumia20)
+TALKMAN_CAMERA_LUMIA20_BINNED ?= true
 endif
 # Rear AF (needs a kernel with actuator0 and ACTUATOR_VCM_BE). The default
-# actuator is rear-tuning's "cityman"; "carrera" is the older library, whose
+# actuator is rear-tuning's "talkman"; "carrera" is the older library, whose
 # codes (INF 909, the NVM mid point 1178) cover only half of the lens travel.
-CITYMAN_CAMERA_AF ?= true
-CITYMAN_CAMERA_AF_NAME ?= cityman
-CITYMAN_CAMERA_AF_INF_CODE ?= 909
-CITYMAN_CAMERA_AF_MACRO_CODE ?= 1178
-ifeq ($(CITYMAN_CAMERA_AF),true)
+TALKMAN_CAMERA_AF ?= true
+TALKMAN_CAMERA_AF_NAME ?= talkman
+TALKMAN_CAMERA_AF_INF_CODE ?= 909
+TALKMAN_CAMERA_AF_MACRO_CODE ?= 1178
+ifeq ($(TALKMAN_CAMERA_AF),true)
 PRODUCT_PACKAGES += \
-    libactuator_$(CITYMAN_CAMERA_AF_NAME) \
-    libactuator_$(CITYMAN_CAMERA_AF_NAME)_camera \
-    libactuator_$(CITYMAN_CAMERA_AF_NAME)_camcorder
+    libactuator_$(TALKMAN_CAMERA_AF_NAME) \
+    libactuator_$(TALKMAN_CAMERA_AF_NAME)_camera \
+    libactuator_$(TALKMAN_CAMERA_AF_NAME)_camcorder
 endif
 # Rear flash: the Hill IC on CCI master 0 (camera-sensors/hill-flash). Safe
 # with a kernel that lacks the Hill node: the daemon then finds no flash.
-CITYMAN_CAMERA_FLASH ?= true
-ifeq ($(CITYMAN_CAMERA_FLASH),true)
+TALKMAN_CAMERA_FLASH ?= true
+ifeq ($(TALKMAN_CAMERA_FLASH),true)
 PRODUCT_PACKAGES += libflash_hill
 endif
 endif
 # Front VS6955CA probe module. Requires the private 0A214000.dcc and a kernel
 # with qcom,camera@1 enabled; off by default.
-ifeq ($(CITYMAN_CAMERA_FRONT_VS6955),true)
+ifeq ($(TALKMAN_CAMERA_FRONT_VS6955),true)
 PRODUCT_PACKAGES += libmmcamera_vs6955
 # its chromatix, built from C in camera-sensors/front-tuning: three colour
 # matrix sets, switchable with vendor.camera.front.ccm, and the common
-# payload when CITYMAN_CAMERA_FRONT_BLACK sets the black level
+# payload when TALKMAN_CAMERA_FRONT_BLACK sets the black level
 PRODUCT_PACKAGES += \
     $(foreach s,imx179 swarc hwqc,$(foreach n,preview video_binning liveshot,libchromatix_vs6955_$(s)_$(n)))
-ifneq ($(strip $(CITYMAN_CAMERA_FRONT_BLACK)),)
+ifneq ($(strip $(TALKMAN_CAMERA_FRONT_BLACK)),)
 PRODUCT_PACKAGES += libchromatix_vs6955_common
 endif
 endif
@@ -233,11 +233,11 @@ endif
 # as a weak (class 2) IR face sensor. Requires the private 0C086101.dcc, the
 # daemon sensor list with ck71ir and a kernel with qcom,camera@2. The camera
 # HAL makes the iris camera (id 2, mono) a system camera: apps see it only
-# with persist.vendor.camera.cityman.iris=1. Off by default.
-ifeq ($(CITYMAN_CAMERA_IRIS),true)
+# with persist.vendor.camera.talkman.iris=1. Off by default.
+ifeq ($(TALKMAN_CAMERA_IRIS),true)
 PRODUCT_PACKAGES += \
     libmmcamera_ck71ir \
-    android.hardware.biometrics.face-service.cityman
+    android.hardware.biometrics.face-service.talkman
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.biometrics.face.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.biometrics.face.xml
 PRODUCT_VENDOR_PROPERTIES += \
@@ -312,7 +312,7 @@ PRODUCT_PACKAGES += \
 
 # Dumpstate HAL
 PRODUCT_PACKAGES += \
-    android.hardware.dumpstate@1.0-service.cityman
+    android.hardware.dumpstate@1.0-service.talkman
 
 # For android_filesystem_config.h
 PRODUCT_PACKAGES += \
@@ -325,9 +325,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     libtinyxml
 
-# GNSS HAL — cityman impl ignores CAF NMEA length (nmeaCb SIGABRT)
+# GNSS HAL — talkman impl ignores CAF NMEA length (nmeaCb SIGABRT)
 PRODUCT_PACKAGES += \
-    android.hardware.gnss@1.0-impl.cityman \
+    android.hardware.gnss@1.0-impl.talkman \
     android.hardware.gnss@1.0-service
 
 # GPS
@@ -366,35 +366,35 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/privapp-permissions-me.phh.ims.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-me.phh.ims.xml
 endif
 
-# Cityman RIL helpers, built from kernel/mmo/msm8994/tools/cityman-ril
+# Talkman RIL helpers, built from kernel/mmo/msm8994/tools/talkman-ril
 # (the build finds that Android.mk; do not include it again here).
-# The init preloads are in rootdir/etc/init.cityman.rc.
+# The init preloads are in rootdir/etc/init.talkman.rc.
 PRODUCT_PACKAGES += \
-    cityman-ims-profile \
-    cityman-uim-bootstrap \
-    libcityman_ds_target \
-    libcityman_ril_init
+    talkman-ims-profile \
+    talkman-uim-bootstrap \
+    libtalkman_ds_target \
+    libtalkman_ril_init
 
 # init
 PRODUCT_PACKAGES += \
-    init.cityman.rc \
-    init.cityman.usb.rc \
-    init.cityman.sensors.rc \
-    fstab.cityman \
-    ueventd.cityman.rc \
-    init.recovery.cityman.rc \
-    init.cityman.ramdump.rc \
-    init.cityman.diag.rc \
-    init.cityman.misc.rc
+    init.talkman.rc \
+    init.talkman.usb.rc \
+    init.talkman.sensors.rc \
+    fstab.talkman \
+    ueventd.talkman.rc \
+    init.recovery.talkman.rc \
+    init.talkman.ramdump.rc \
+    init.talkman.diag.rc \
+    init.talkman.misc.rc
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/init.qcom.devwait.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.qcom.devwait.sh \
     $(LOCAL_PATH)/rootdir/etc/init.qcom.devstart.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.qcom.devstart.sh \
-    $(LOCAL_PATH)/rootdir/etc/init.cityman.bootlog.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.cityman.bootlog.sh \
-    $(LOCAL_PATH)/rootdir/etc/init.cityman.modem.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.cityman.modem.sh \
-    $(LOCAL_PATH)/rootdir/etc/init.cityman.simconfig.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.cityman.simconfig.sh \
-    $(LOCAL_PATH)/rootdir/etc/fstab.cityman:$(TARGET_COPY_OUT_ROOT)/fstab.cityman \
-    $(LOCAL_PATH)/rootdir/etc/fstab.cityman:$(TARGET_COPY_OUT_RAMDISK)/fstab.cityman
+    $(LOCAL_PATH)/rootdir/etc/init.talkman.bootlog.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.talkman.bootlog.sh \
+    $(LOCAL_PATH)/rootdir/etc/init.talkman.modem.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.talkman.modem.sh \
+    $(LOCAL_PATH)/rootdir/etc/init.talkman.simconfig.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.talkman.simconfig.sh \
+    $(LOCAL_PATH)/rootdir/etc/fstab.talkman:$(TARGET_COPY_OUT_ROOT)/fstab.talkman \
+    $(LOCAL_PATH)/rootdir/etc/fstab.talkman:$(TARGET_COPY_OUT_RAMDISK)/fstab.talkman
 #    $(LOCAL_PATH)/rootdir/etc/init.msm8992.sensor.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.msm8992.sensor.sh
 
 # Keylayout
@@ -411,14 +411,14 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/synaptics_rmi4_i2c.idc:$(TARGET_COPY_OUT_SYSTEM)/usr/idc/synaptics_rmi4_i2c.idc
 # Light HAL
 PRODUCT_PACKAGES += \
-    lights.cityman \
+    lights.talkman \
     android.hardware.light@2.0-impl \
     android.hardware.light@2.0-service
     
 # MBN
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/rootdir/etc/init.cityman.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.cityman.sh \
-    $(LOCAL_PATH)/rootdir/etc/init.cityman.wlan.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.cityman.wlan.sh
+    $(LOCAL_PATH)/rootdir/etc/init.talkman.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.talkman.sh \
+    $(LOCAL_PATH)/rootdir/etc/init.talkman.wlan.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.talkman.wlan.sh
 
 # Media
 PRODUCT_PACKAGES += \
@@ -458,7 +458,7 @@ DEVICE_PACKAGE_OVERLAYS := \
 
 # Privapp Whitelist
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/privapp-permissions-cityman.xml:system/etc/permissions/privapp-permissions-cityman.xml
+    $(LOCAL_PATH)/configs/privapp-permissions-talkman.xml:system/etc/permissions/privapp-permissions-talkman.xml
 
 # Power HAL
 PRODUCT_PACKAGES += \
@@ -466,17 +466,17 @@ PRODUCT_PACKAGES += \
 
 # Power configuration file
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/rootdir/etc/init.cityman.power.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.cityman.power.sh
+    $(LOCAL_PATH)/rootdir/etc/init.talkman.power.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.talkman.power.sh
 
 # Performance profiles (Settings > Battery, Quick Settings tile) and the
 # camera button actions (Settings > System)
 PRODUCT_PACKAGES += \
-    CitymanKeyHandler \
-    CitymanParts
+    TalkmanKeyHandler \
+    TalkmanParts
 
 # Qseecomd configuration file
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/rootdir/etc/init.cityman.qseecomd.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.cityman.qseecomd.sh
+    $(LOCAL_PATH)/rootdir/etc/init.talkman.qseecomd.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.talkman.qseecomd.sh
 
 # Ril
 PRODUCT_PACKAGES += \
@@ -499,7 +499,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 # Sensors — AP I2C HAL (not sensors.qcom / ADSP)
 PRODUCT_PACKAGES += \
-    sensors.cityman \
+    sensors.talkman \
     android.hardware.sensors@1.0-impl
 
 # Shims: libcutils_shim comes from hardware/lineage/compat.
@@ -509,7 +509,7 @@ PRODUCT_PACKAGES += \
 # Android 16 vendor namespace: only vendor libraries and LLNDK are visible to
 # vendor processes, so the libraries the blobs need from the old system
 # partition are installed as vendor variants (blobs patched in the vendor tree,
-# see vendor/msft/cityman/README-cityman-a16.md).
+# see vendor/msft/talkman/README-talkman-a16.md).
 PRODUCT_PACKAGES += \
     libnetutils.vendor \
     libsqlite.vendor \
@@ -529,14 +529,14 @@ PRODUCT_PACKAGES += \
 
 # Thermal HAL
 PRODUCT_PACKAGES += \
-    thermal.cityman 
+    thermal.talkman 
 
 # AIDL thermal HAL (reporting only; thermal-engine/KTM still throttle)
 PRODUCT_PACKAGES += \
-    android.hardware.thermal-service.cityman
+    android.hardware.thermal-service.talkman
 
 # thermal-engine needs libqti-perfd-client.so to start, and reads the
-# cityman configuration given on its command line. The vendor tree now ships
+# talkman configuration given on its command line. The vendor tree now ships
 # the MSM8994 perfd with its client library (OnePlus 2 blobs), so the power
 # HAL and thermal-engine reach a real daemon. The open-source stub in
 # libqti-perfd-client/ stays as a fallback: add it back here (and drop the
@@ -547,10 +547,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.min_freq_0=384000 \
     ro.min_freq_4=384000 \
     ro.core_ctl_min_cpu=0 \
-    ro.core_ctl_max_cpu=4
+    ro.core_ctl_max_cpu=2
 
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/thermal-engine-cityman.conf:$(TARGET_COPY_OUT_VENDOR)/etc/thermal-engine-cityman.conf
+    $(LOCAL_PATH)/configs/thermal-engine-talkman.conf:$(TARGET_COPY_OUT_VENDOR)/etc/thermal-engine-talkman.conf
 
 # VINTF: the 3.10 kernel cannot meet the framework matrix kernel
 # requirements; do not enforce them when building OTA packages.
@@ -594,7 +594,7 @@ PRODUCT_PACKAGES += \
     wificond \
     wpa_supplicant \
     wpa_supplicant.conf \
-    cityman_wlan_mac
+    talkman_wlan_mac
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
@@ -606,7 +606,7 @@ PRODUCT_COPY_FILES += \
 
 # only include verity on user builds for LineageOS
 ifeq ($(TARGET_BUILD_VARIANT),user)
-   PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab-verity.cityman:root/fstab.cityman
+   PRODUCT_COPY_FILES += $(LOCAL_PATH)/fstab-verity.talkman:root/fstab.talkman
 
 # setup dm-verity configs
 PRODUCT_SYSTEM_VERITY_PARTITION := /dev/block/platform/soc.0/f9824900.sdhci/by-name/system

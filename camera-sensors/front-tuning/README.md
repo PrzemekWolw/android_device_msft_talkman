@@ -1,4 +1,4 @@
-# Cityman front camera tuning
+# Talkman front camera tuning
 
 The front VS6955 loads the angler (Nexus 6P) front camera's `imx179_liteon`
 chromatix from the vendor tree. The three VFE/3A payloads, and optionally the
@@ -9,7 +9,7 @@ common one, are rebuilt here from C:
 | `libchromatix_vs6955_<set>_preview.so` | `libchromatix_imx179_liteon_preview.so` | preview and snapshot |
 | `libchromatix_vs6955_<set>_video_binning.so` | `libchromatix_imx179_liteon_video_binning.so` | video |
 | `libchromatix_vs6955_<set>_liveshot.so` | `libchromatix_imx179_liteon_liveshot.so` | liveshot |
-| `libchromatix_vs6955_common.so` (only with `CITYMAN_CAMERA_FRONT_BLACK`) | `libchromatix_imx179_liteon_common.so` | linearization (black level) |
+| `libchromatix_vs6955_common.so` (only with `TALKMAN_CAMERA_FRONT_BLACK`) | `libchromatix_imx179_liteon_common.so` | linearization (black level) |
 
 `<set>` is the colour matrix: `imx179` (the donor's), `swarc` or `hwqc` (one
 matrix of the module's Windows calibration `0A214000.dcc` in all eight
@@ -35,19 +35,19 @@ rear generator (`../rear-tuning/chromatix/gen-chromatix-c.py`, `FIELDS`).
 
 In the `swarc` and `hwqc` sets, the colour matrices (`ccm_0`..`ccm_7`, struct
 `0x40a8`, stride `0x2c`). The `.inc` files keep the donor's matrices inside
-`CITYMAN_FRONT_CCM(i, ...)`; `chromatix_front.c` replaces them with the
+`TALKMAN_FRONT_CCM(i, ...)`; `chromatix_front.c` replaces them with the
 matrix from a header that `gen-front-ccm.py` writes into the build output
 from the hash-checked DCC. The DCC and that header must never be committed.
 
 In `libchromatix_vs6955_common`, the start of every linearization knee
 ladder (24 ladders from struct `0x0864`), shifted to the given black level
-with the donor's widths kept: `CITYMAN_FRONT_LIN(ch, start, v)` in
+with the donor's widths kept: `TALKMAN_FRONT_LIN(ch, start, v)` in
 `chx_front_common.inc`, range-checked at compile time.
 
 ## Regenerating
 
 ```
-CHX_DONOR=<vendor/msft/cityman/proprietary/vendor/lib> ./gen-front-chromatix.py verify
+CHX_DONOR=<vendor/msft/talkman/proprietary/vendor/lib> ./gen-front-chromatix.py verify
 CHX_DONOR=<...> ./gen-front-chromatix.py emit
 ```
 

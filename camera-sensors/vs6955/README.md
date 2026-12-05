@@ -1,4 +1,4 @@
-# ST VS6955CA front camera (Cityman "Ducati")
+# ST VS6955CA front camera (Talkman "Ducati")
 
 Experimental source sensor module for the Lumia 950 XL front camera. It is
 **off by default** and has not been tested on hardware yet.
@@ -39,8 +39,8 @@ the `0xF800..0xFAB5` firmware patch; the eight mode tables are at `0xD00`
 The module is built only when explicitly enabled:
 
 ```sh
-export CITYMAN_CAMERA_FRONT_VS6955=true
-export CITYMAN_CAMERA_FRONT_DCC=/absolute/path/to/0A214000.dcc
+export TALKMAN_CAMERA_FRONT_VS6955=true
+export TALKMAN_CAMERA_FRONT_DCC=/absolute/path/to/0A214000.dcc
 m libmmcamera_vs6955
 ```
 
@@ -80,7 +80,7 @@ The private DCC and generated header stay outside Git. The result is
   reference.
 - The reverse-engineering work and extracted tables are kept in the project
   private evidence directory; no vendor table is committed here.
-- The angler SMIA++ sensor ABI and the Cityman device tree are inherited from
+- The angler SMIA++ sensor ABI and the Talkman device tree are inherited from
   Android4Lumia950, LineageOS/LineageOS-UL, archienz and hraj9258 as recorded
   in the parent camera reports.
 - **hraj9258** (Himanshu Raj), talkman port
@@ -113,10 +113,10 @@ except the colour matrix is the 31/10 behaviour.
 
 | Option | Build variable | Property (read when the daemon loads this module) | Default |
 |---|---|---|---|
-| Colour matrix set | `CITYMAN_CAMERA_FRONT_CCM` = `sw_arc`, `hw_qc`, `imx179` | `vendor.camera.front.ccm` = `swarc`, `hwqc`, `imx179` | `sw_arc` |
-| Which DCC matrix | `CITYMAN_CAMERA_FRONT_CCM_INDEX` = `mean`, `0`..`5` | none (rebuild) | `mean` |
-| Black level | `CITYMAN_CAMERA_FRONT_BLACK` = `V` or `R Gr Gb B` (12-bit) | `vendor.camera.front.common` = `vs6955`, `imx179` | empty: the vendor imx179 common |
-| Blue digital gain (`0x0212/0x0213`) | `CITYMAN_CAMERA_FRONT_BLUE_GAIN` = code, `0x100` = 1.0x | `vendor.camera.front.blue_gain` = code (decimal or `0x` hex) | `0x0159` (1.35x) |
+| Colour matrix set | `TALKMAN_CAMERA_FRONT_CCM` = `sw_arc`, `hw_qc`, `imx179` | `vendor.camera.front.ccm` = `swarc`, `hwqc`, `imx179` | `sw_arc` |
+| Which DCC matrix | `TALKMAN_CAMERA_FRONT_CCM_INDEX` = `mean`, `0`..`5` | none (rebuild) | `mean` |
+| Black level | `TALKMAN_CAMERA_FRONT_BLACK` = `V` or `R Gr Gb B` (12-bit) | `vendor.camera.front.common` = `vs6955`, `imx179` | empty: the vendor imx179 common |
+| Blue digital gain (`0x0212/0x0213`) | `TALKMAN_CAMERA_FRONT_BLUE_GAIN` = code, `0x100` = 1.0x | `vendor.camera.front.blue_gain` = code (decimal or `0x` hex) | `0x0159` (1.35x) |
 
 What each one does:
 
@@ -136,7 +136,7 @@ What each one does:
   them, the build variable picks the default.
 - **Black level.** The donor's linearization starts at 256/257 (12-bit),
   IMX179's pedestal; the VS6955's is unmeasured (on the rear the magenta cast
-  came exactly from a wrong black level). With `CITYMAN_CAMERA_FRONT_BLACK`
+  came exactly from a wrong black level). With `TALKMAN_CAMERA_FRONT_BLACK`
   the build adds `libchromatix_vs6955_common`, the donor's common chromatix
   with every knee ladder shifted to start at the given value per channel and
   the segment widths kept (the rear's `lin_shift`). The module then loads it
@@ -196,7 +196,7 @@ these options) are next.
 the RAW10 stream (HAL1: `persist.camera.raw_yuv=1`,
 `persist.camera.dumpimg=16`, files in `/data/misc/camera/`) and take the
 mean of each of the four Bayer positions (GRBG) over the centre. Multiply
-the 10-bit means by 4 and build with `CITYMAN_CAMERA_FRONT_BLACK` set to them
+the 10-bit means by 4 and build with `TALKMAN_CAMERA_FRONT_BLACK` set to them
 (one value if they agree within 2 counts). Check with a second dark frame
 that the processed image is neutral grey, not tinted, and compare with
 `vendor.camera.front.common=imx179`.
@@ -207,7 +207,7 @@ light take one photo with each `vendor.camera.front.ccm` value (`imx179`,
 `swarc`, `hwqc`), restarting the camera stack in between, and the same with
 the rear camera as reference. Judge neutrality of the sheet, hue of skin and
 of red/green/blue objects and saturation. If one set wins, try
-`CITYMAN_CAMERA_FRONT_CCM_INDEX` `0`..`5` against `mean` on the light where
+`TALKMAN_CAMERA_FRONT_CCM_INDEX` `0`..`5` against `mean` on the light where
 it is weakest (this needs a rebuild of the front chromatix only).
 
 Not verified yet: none of these options has been run on the phone; the

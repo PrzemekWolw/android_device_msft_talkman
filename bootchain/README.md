@@ -10,14 +10,14 @@ recovery. On a phone set up by the official Android4Lumia950 installer two piece
   A16 vendor libraries and fails.
 
 The zip replaces both, only when it finds exactly those files, at the end of the install
-(`releasetools.py`, `OTA_UpdateBootchain`, running `cityman-bootchain.sh` in the recovery). Anything
+(`releasetools.py`, `OTA_UpdateBootchain`, running `talkman-bootchain.sh` in the recovery). Anything
 else (a newer LK, a TWRP the user installed) is left as it is. The zip prints what it did.
 
 | File | What | SHA-256 |
 |---|---|---|
-| `emmc_appsboot.mbn` | LK of the installer: lk2nd built as lk1st for the 950 XL from the [`cityman` branch of giannoccarol/lk2nd-cityman](https://github.com/giannoccarol/lk2nd-cityman/tree/cityman), `3394d965` (`msm8994-lumiav1-next-3394d965-20261117`), with the panel driver; starts the recovery on a reboot to recovery | `31100f058bb82234fea846177ee8a95bdfb370d11cd45e27b91c2d530f16ce12` |
-| `twrp-cityman-a16.img` | Android 16 TWRP (release `twrp-cityman-a16-20261030`): the installer TWRP 3.7.0_9-0 with the A16 kernel and its own linker path | `35f4cd822caec6b5cd8b981b86f6e78169c318bca470d2e1b6bb4c5b319d8233` |
-| `cityman-bootchain.sh` | the script the zip runs | |
+| `emmc_appsboot.mbn` | LK of the installer: lk2nd built as lk1st for the 950 XL from the [`talkman` branch of giannoccarol/lk2nd-talkman](https://github.com/giannoccarol/lk2nd-talkman/tree/talkman), `3394d965` (`msm8994-lumiav1-next-3394d965-20261117`), with the panel driver; starts the recovery on a reboot to recovery | `31100f058bb82234fea846177ee8a95bdfb370d11cd45e27b91c2d530f16ce12` |
+| `twrp-talkman-a16.img` | Android 16 TWRP (release `twrp-talkman-a16-20261030`): the installer TWRP 3.7.0_9-0 with the A16 kernel and its own linker path | `35f4cd822caec6b5cd8b981b86f6e78169c318bca470d2e1b6bb4c5b319d8233` |
+| `talkman-bootchain.sh` | the script the zip runs | |
 
 What the script does:
 
@@ -42,4 +42,4 @@ lk2nd ([msm8916-mainline/lk2nd](https://github.com/msm8916-mainline/lk2nd), Step
 contributors) and the [Android4Lumia950 lk2nd fork](https://github.com/Android4Lumia950/lk2nd) this LK
 is built from; the panel driver follows Qualcomm's LK display code for the MSM8994 reference phones
 and the panel settings of the Android4Lumia950 MMO kernel. TWRP (TeamWin) and the Android4Lumia950
-installer (djokcho, EpicLPer, j0sh1x and the community) for the cityman TWRP build.
+installer (djokcho, EpicLPer, j0sh1x and the community) for the talkman TWRP build.

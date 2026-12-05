@@ -1,6 +1,6 @@
 # Android 13 diagnostic profile at 24 MHz
 
-`lineage-20-cityman-camera` now builds two sensor profiles with the same source
+`lineage-20-talkman-camera` now builds two sensor profiles with the same source
 plugin and independently tested angler ABI. The existing `smia9` profile remains
 the default. Select `nubia24` explicitly for the next transmitter comparison.
 
@@ -15,7 +15,7 @@ the default. Select `nubia24` explicitly for the next transmitter comparison.
 | CSID LUT | CID0 RAW10 | CID0 RAW10, CID1 DT0x36, CID3 embedded |
 
 Both use four lanes, lane assignment 0x0423, CSIPHY0/CSID0, CCI address 0x20,
-the measured Cityman power sequence and no shared LVS1/VIO vote. VFE allocation
+the measured Talkman power sequence and no shared LVS1/VIO vote. VFE allocation
 is left to the coherent angler resource manager; the old A11 selection of VFE0
 does not justify forcing it or treating VFE1 as the cause of link ECC errors.
 
@@ -28,7 +28,7 @@ libraries. It does not reproduce unlogged dynamic writes from the A11 session.
 The CID1/CID3 entries configure the receiver to recognize the auxiliary packet
 types seen in the old log; the plugin still exposes one RAW image stream.
 No PDAF algorithm, embedded-data parser, AF/OIS or flash support is advertised.
-GBRG is the Cityman choice after the on-device Bayer comparison; the Nubia
+GBRG is the Talkman choice after the on-device Bayer comparison; the Nubia
 module's different Bayer enum is not substituted for that measurement.
 Existing angler IMX377 chromatix remain provisional ISP tuning, not Lumia
 calibration.
@@ -50,12 +50,12 @@ check on the current Android 13 tree passed.
 
 An isolated Android build was started from device `cab103b`, kernel
 `037f8741269`, vendor `257aae2` in
-`android-cityman/camera-a13-nubia24-20261026`, then stopped at the owner's
+`android-talkman/camera-a13-nubia24-20261026`, then stopped at the owner's
 request so their main agent can build the combined changes. It did not finish;
 there is no verified Android-built `nubia24` artifact or ROM ZIP from this
 session. No new profile was installed and no phone operation was performed.
 
-For integration, merge the device/kernel/vendor `lineage-20-cityman-camera`
+For integration, merge the device/kernel/vendor `lineage-20-talkman-camera`
 heads, retain/apply the included Parcel patch, and explicitly select `nubia24`
 with the pinned private sensor input. A merge alone leaves `smia9` as default.
 
@@ -67,8 +67,8 @@ header under `out/` from an explicit input dependency. Wrong/missing input and
 unknown profile names fail the build rather than selecting a different mode.
 
 ```sh
-export CITYMAN_CAMERA_SENSOR_PROFILE=nubia24
-export CITYMAN_CAMERA_NUBIA_SENSOR_BLOB=/absolute/path/to/private/libmmcamera_imx230.so
+export TALKMAN_CAMERA_SENSOR_PROFILE=nubia24
+export TALKMAN_CAMERA_NUBIA_SENSOR_BLOB=/absolute/path/to/private/libmmcamera_imx230.so
 tools/camera-a13/build-hal.sh LOS20 NEW_PRIVATE_BUILD KERNEL_CAMERA VENDOR_CAMERA 6
 ```
 
@@ -100,15 +100,15 @@ git -C frameworks/av apply -p3 "$DEVICE_CAMERA/tools/camera-a13/patches/0001-fra
 Inside the configured Android 13 build container, from `/src`:
 
 ```sh
-CITYMAN_CAMERA_SENSOR_PROFILE=nubia24 \
-CITYMAN_CAMERA_NUBIA_SENSOR_BLOB=/mounted/private/libmmcamera_imx230.so \
-JOBS=6 bash device/msft/cityman/tools/camera-a13/build-rom-profile.sh
+TALKMAN_CAMERA_SENSOR_PROFILE=nubia24 \
+TALKMAN_CAMERA_NUBIA_SENSOR_BLOB=/mounted/private/libmmcamera_imx230.so \
+JOBS=6 bash device/msft/talkman/tools/camera-a13/build-rom-profile.sh
 ```
 
 The wrapper verifies the Parcel patch is already applied, validates/stages the
 private input under `out/`, installs the source module through
-`CITYMAN_CAMERA_SMIA_EXPERIMENTAL=true`, and builds `bacon`. It does not flash.
-For the baseline build select `CITYMAN_CAMERA_SENSOR_PROFILE=smia9` instead.
+`TALKMAN_CAMERA_SMIA_EXPERIMENTAL=true`, and builds `bacon`. It does not flash.
+For the baseline build select `TALKMAN_CAMERA_SENSOR_PROFILE=smia9` instead.
 
 ## First phone comparison and rollback
 
@@ -144,7 +144,7 @@ An idle/unavailable debug clock reading does not verify the active sensor clock.
 - hraj9258, `android_kernel_mmo_msm8994`, commit
   `6ab0e0e9018d6185b642fa86de8b1c61cbd2701b`, baseline SMIA profile:
   https://github.com/hraj9258/android_kernel_mmo_msm8994 .
-- archienz, Cityman/Talkman lane and clock findings; device tree `e33ff2c731ea`:
+- archienz, Talkman/Talkman lane and clock findings; device tree `e33ff2c731ea`:
   https://github.com/archienz/android_device_msft_talkman .
 - Google angler driver `309d642245e2` and OPM7.181205.001 private ABI fixtures;
   Android4Lumia950 (djokcho, EpicLPer, j0sh1x and community), LineageOS and
