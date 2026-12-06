@@ -1,3 +1,5 @@
+> Historical notes of the Android 13 branch. The Android 16 camera stack is described in `vendor/msft/talkman/CAMERA-TALKMAN.md`.
+
 # Talkman camera on Android 13
 
 This branch starts at `lineage-20-talkman` commit

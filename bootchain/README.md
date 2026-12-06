@@ -4,7 +4,7 @@ The LineageOS Updater downloads a build, writes the install command to `misc` an
 recovery. On a phone set up by the official Android4Lumia950 installer two pieces cannot do that:
 
 - its LK (Android4Lumia950 lk2nd `80dcd67`, SHA-256 `392cabea…`) does not start the recovery
-  partition on a reboot to recovery (it also leaves fastboot black);
+  partition on a reboot to recovery;
 - its TWRP (`twrp.img`, SHA-256 `02a9c310…` over 35651584 bytes) cannot install Android 16 zips:
   its 3.10 kernel lacks `MADV_WIPEONFORK` and the A16 `update-binary` aborts, and its shell picks the
   A16 vendor libraries and fails.
@@ -15,7 +15,7 @@ else (a newer LK, a TWRP the user installed) is left as it is. The zip prints wh
 
 | File | What | SHA-256 |
 |---|---|---|
-| `emmc_appsboot.mbn` | LK for the Lumia 950: lk2nd built as lk1st-msm8992 from the [`cityman` branch of giannoccarol/lk2nd-cityman](https://github.com/giannoccarol/lk2nd-cityman/tree/cityman) (the target `lk1st-msm8992` of that branch is the Lumia 950), `3394d965`, Duke panel (`duke_wqhd_dualdsi_cmd`) and the lk2nd menu | `2bcbc88cc3bae6fd3e1a4c155585a5859c71d7131394d6664852031eac7029f0` |
+| `emmc_appsboot.mbn` | LK for the Lumia 950: lk2nd built as lk1st-msm8994 from the [`cityman` branch of giannoccarol/lk2nd-cityman](https://github.com/giannoccarol/lk2nd-cityman/tree/cityman), `3394d965`, the same file as the 950 XL installer's. It starts the talkman ROM (it picks the talkman device tree by chip id); the screen stays black in fastboot, USB works. The lk1st-msm8992 builds hang on the 950 before USB comes up and are not used | `31100f058bb82234fea846177ee8a95bdfb370d11cd45e27b91c2d530f16ce12` |
 | `twrp-talkman-a16.img` | Android 16 TWRP (release `twrp-talkman-a16-20261030`): the installer TWRP 3.7.0_9-0 with the A16 kernel and its own linker path | `35f4cd822caec6b5cd8b981b86f6e78169c318bca470d2e1b6bb4c5b319d8233` |
 | `talkman-bootchain.sh` | the script the zip runs | |
 

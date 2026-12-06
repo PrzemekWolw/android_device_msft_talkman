@@ -34,27 +34,34 @@ the LK picks talkman by chip id. The kernel repository keeps its
 - Display: dual DSI WQHD AMOLED ("duke"); the 950 XL uses a different panel.
 - Touch, audio (talkman ACDB and ADSP) and the sensors HAL are the defaults
   of this tree.
-- Rear camera: IMX230 with the bullhead ISP stack and the rotated-sensor
-  library; front camera: VS6955 (`camera-sensors/vs6955`). Details in
+- Rear camera: IMX230 with the bullhead ISP stack, the rotated-sensor
+  library, the IMX230 chromatix set and the Hill flash and actuator libraries;
+  front camera: VS6955 (`camera-sensors/vs6955`, mount angle 270). Details in
   `camera-sensors/`.
 - RIL: `libtalkman_ds_target`, `libtalkman_ril_init`, `talkman-uim-bootstrap`
   and `talkman-ims-profile` from `kernel/mmo/msm8994/tools/talkman-ril`, with
-  the preloads in `init.talkman.rc`. They come from the 950 XL bring-up and are
-  not tested on the 950. See the README there.
+  the preloads in `init.talkman.rc`. They come from the 950 XL bring-up; on the
+  950 the modem boots and the IMEI is read, calls and data are not tested. See
+  the README there.
 - Firmware comes from the vendor tree (`vendor/msft/talkman`); the modem loads
   from the modem partition written by the installer.
 
 ## Install
 
 With [`installer-talkman-a16`](https://github.com/PrzemekWolw/installer-talkman-a16):
-it installs TWRP, the bootloader (lk2nd with the on-screen menu, `bootchain/`)
-and the zip. Wipe data when coming from another ROM (different signing keys).
+it installs TWRP, the bootloader (lk2nd, `bootchain/`) and the zip. Wipe data when coming from another ROM (different signing keys).
 
-## Not verified
+## Status on the Lumia 950
 
-Nothing of this tree has been booted on a Lumia 950 yet. The cityman ROM it is
-forked from booted on a 950 XL; touch and audio worked on a 950 running a
-modified cityman ROM, the RIL and the camera were not tested.
+Booted and tested on a Lumia 950 on 2026-12-06: boot, touch, audio, Wi-Fi,
+rear and front camera (also in Arco), flashlight, modem start and IMEI.
+Not tested: SIM, calls, mobile data, VoLTE, NFC.
+
+Iris unlock does not work yet. Built with `TALKMAN_CAMERA_IRIS=true` and the
+private `0C086101.dcc`, the iris camera is probed (id `0x861` at CCI `0x6c`),
+the face service registers with FaceService and opens camera id 2, but no MIPI
+packet reaches CSID3 (`msm_csid_release: csid 3 ... pkts 0`) and the enrollment
+ends with `HW_UNAVAILABLE`. The release zip is built without it.
 
 ## Double tap to wake
 
@@ -96,8 +103,8 @@ The rear LEDs hang off the "Hill" flash IC on CCI master 0 (8-bit 0x60, ID
 0x16), not off PMI8994. With a kernel that has the Hill nodes, `libflash_hill`
 (`camera-sensors/hill-flash`) gives the camera preflash, flash and video torch,
 and the flashlight tile uses the kernel's device tree sequence.
-`TALKMAN_CAMERA_FLASH=false` leaves the flash out. Not yet verified on the
-phone; details in `camera-sensors/hill-flash/README.md`.
+`TALKMAN_CAMERA_FLASH=false` leaves the flash out. Verified on the
+phone (flashlight and camera flash); details in `camera-sensors/hill-flash/README.md`.
 
 ## VoLTE
 
@@ -171,8 +178,7 @@ This ROM builds on the work of others:
   power and updater work.
 - **lk2nd** (`msm8916-mainline/lk2nd`, Stephan Gerhold and contributors)
   and the lk2nd fork `giannoccarol/lk2nd-cityman` (branch `cityman`, `3394d965`,
-  target `lk1st-msm8992`): the LK in `bootchain/`, with a driver for the 950
-  panel. The Updater part follows the LineageOS Updater
+  target `lk1st-msm8994`): the LK in `bootchain/`. The Updater part follows the LineageOS Updater
   (`packages/apps/Updater`) and its API v2 list format.
 - **archienz** (`archienz/android_device_msft_talkman`,
   `archienz/android_kernel_mmo_msm8994`): rear camera measurements on the
