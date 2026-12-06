@@ -2,5 +2,6 @@ android_app_import {
     name: "TalkmanCamera",
     apk: "TalkmanCamera.apk",
     presigned: true,
+    preprocessed: true,
     privileged: false,
 }
