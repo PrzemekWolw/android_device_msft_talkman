@@ -1,6 +1,6 @@
 # ST VS6955CA front camera (Talkman "Ducati")
 
-Experimental source sensor module for the Lumia 950 XL front camera. It is
+Experimental source sensor module for the Lumia 950 front camera. It is
 **off by default** and has not been tested on hardware yet.
 
 ## Identification

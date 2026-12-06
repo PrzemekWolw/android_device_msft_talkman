@@ -1,6 +1,6 @@
 
 #
-# System prop for Lumia 950 XL (Talkman)
+# System prop for Lumia 950 (talkman)
 #
 
 # Audio
@@ -197,7 +197,7 @@ persist.audio.calfile5=/vendor/etc/acdbdata/talkman/Talkman_Headset_cal.acdb
 persist.audio.calfile6=/vendor/etc/acdbdata/talkman/Talkman_Speaker_cal.acdb
 
 # NetBpfLoad refuses kernels older than 5.4 on Android 16 and netd then aborts;
-# the lineage-23-talkman kernel carries the needed BPF backports (as on the
+# the lineage-23.2-talkman kernel carries the needed BPF backports (as on the
 # OnePlus 2 tree by davigamer987).
 ro.bpf.kver_override=5.4.300
 

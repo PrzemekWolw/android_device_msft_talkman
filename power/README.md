@@ -52,7 +52,7 @@ A57s (`sched_boost`) on top of that gained 1 ms at the 90th percentile for
 The extension also holds a performance profile, chosen in Settings >
 Battery > Performance profile or with the "Performance" Quick Settings tile
 (app `TalkmanParts`, system uid, also in the launcher, repository
-`giannoccarol/android_packages_apps_TalkmanParts` at `packages/apps/TalkmanParts`). LineageOS 23
+`PrzemekWolw/android_packages_apps_TalkmanParts` at `packages/apps/TalkmanParts`). LineageOS 23
 no longer has the LineageOS performance profiles (`PerformanceManager` was
 removed from lineage-sdk), so the page is injected into Settings by the
 device app.
@@ -61,7 +61,7 @@ device app.
 |---|---|---|
 | Power save (0) | `0x3DFF`, `0x150C` | A57 cluster offline (`online` = `0-3`), A53 max 1248 MHz |
 | Balanced (1, default) | `0x3DFD`, `0x230E` | at most two A57 online, A57 max 1440 MHz |
-| Performance (2) | none | core_ctl decides up to four A57; A57 maximum set by thermal-engine |
+| Performance (2) | none | core_ctl decides, both A57 cores; A57 maximum set by thermal-engine |
 
 - The app stores the choice in `persist.vendor.power.profile`; the HAL follows
   it (a thread waits for property changes) and publishes the profile in use

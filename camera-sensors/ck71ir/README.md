@@ -1,7 +1,7 @@
 # Iris IR camera (Talkman, ACPI `CAMT`)
 
-Sensor module for the Lumia 950 XL iris scanner camera, used by the iris unlock
-face HAL (giannoccarol/talkman-iris). Built only with `TALKMAN_CAMERA_IRIS=true`.
+Sensor module for the Lumia 950 iris scanner camera, used by the iris unlock
+face HAL (PrzemekWolw/talkman-iris). Built only with `TALKMAN_CAMERA_IRIS=true`.
 It streams on hardware since 6/11/2026 (CSID3, 0 ECC/CRC errors) with a kernel
 that has the talkman iris CSIPHY changes (MISC1 bit 1 on PHY2 lanes 3/4).
 

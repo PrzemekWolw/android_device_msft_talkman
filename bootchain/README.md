@@ -15,7 +15,7 @@ else (a newer LK, a TWRP the user installed) is left as it is. The zip prints wh
 
 | File | What | SHA-256 |
 |---|---|---|
-| `emmc_appsboot.mbn` | LK of the installer: lk2nd built as lk1st for the 950 XL from the [`talkman` branch of giannoccarol/lk2nd-talkman](https://github.com/giannoccarol/lk2nd-talkman/tree/talkman), `3394d965` (`msm8994-lumiav1-next-3394d965-20261117`), with the panel driver; starts the recovery on a reboot to recovery | `31100f058bb82234fea846177ee8a95bdfb370d11cd45e27b91c2d530f16ce12` |
+| `emmc_appsboot.mbn` | LK for the Lumia 950: lk2nd built as lk1st-msm8992 from the [`cityman` branch of giannoccarol/lk2nd-cityman](https://github.com/giannoccarol/lk2nd-cityman/tree/cityman) (the target `lk1st-msm8992` of that branch is the Lumia 950), `3394d965`, Duke panel (`duke_wqhd_dualdsi_cmd`) and the lk2nd menu | `2bcbc88cc3bae6fd3e1a4c155585a5859c71d7131394d6664852031eac7029f0` |
 | `twrp-talkman-a16.img` | Android 16 TWRP (release `twrp-talkman-a16-20261030`): the installer TWRP 3.7.0_9-0 with the A16 kernel and its own linker path | `35f4cd822caec6b5cd8b981b86f6e78169c318bca470d2e1b6bb4c5b319d8233` |
 | `talkman-bootchain.sh` | the script the zip runs | |
 

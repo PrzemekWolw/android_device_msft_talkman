@@ -8104,7 +8104,7 @@ int32_t QCamera3HardwareInterface::setHalFpsRange(const CameraMetadata &settings
  *
  * DESCRIPTION: true if cameraId is listed in ro.vendor.camera.mono_ids
  *              (comma separated), i.e. a sensor without a colour filter
- *              such as the Lumia 950 XL iris camera.
+ *              such as the Lumia 950 iris camera.
  *==========================================================================*/
 bool QCamera3HardwareInterface::isMonoCamera(uint32_t cameraId)
 {

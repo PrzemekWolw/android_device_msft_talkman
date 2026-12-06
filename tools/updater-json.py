@@ -3,7 +3,7 @@
 
 product.prop points lineage.updater.uri at
 
-    https://raw.githubusercontent.com/giannoccarol/android_device_msft_talkman/ota/talkman.json
+    https://raw.githubusercontent.com/PrzemekWolw/android_device_msft_talkman/ota/talkman.json
 
 that is talkman.json in the "ota" branch of the device repository. The
 LineageOS 23 Updater fetches the list without following redirects, so the
@@ -34,7 +34,7 @@ import re
 import sys
 import zipfile
 
-REPO = "giannoccarol/android_device_msft_talkman"
+REPO = "PrzemekWolw/android_device_msft_talkman"
 NAME_RE = re.compile(r"^lineage-(?P<version>[0-9.]+)-(?P<date>[0-9]{8})-"
                      r"(?P<type>[A-Za-z]+)-(?P<device>[A-Za-z0-9_]+)\.zip$")
 

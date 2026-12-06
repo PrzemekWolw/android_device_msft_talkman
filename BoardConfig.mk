@@ -83,9 +83,8 @@ TARGET_EXCLUDES_AUDIOFX := true
 BOARD_MKBOOTIMG_ARGS := --ramdisk_offset $(BOARD_RAMDISK_OFFSET) --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
 #KERNEL_TOOLCHAIN := $(shell pwd)/prebuilts/arm64-gcc/bin
 #KERNEL_TOOLCHAIN_PREFIX := aarch64-elf-
-# Kernel: giannoccarol/android_kernel_mmo_msm8994, branch
-# lineage-20-talkman-camera (mmo_defconfig), based on lineage-20-talkman.
-# Camera changes are integrated selectively on the Android 13 baseline.
+# Kernel: PrzemekWolw/android_kernel_mmo_msm8994, branch
+# lineage-23.2-talkman (mmo_defconfig).
 # Image.gz-dtb carries the talkman and 950 XL DTBs; LK selects talkman
 # by chip id. boot_cpus=0-3 starts only the A53 cluster;
 # init.talkman.power.sh brings cpu4-5 online after the A57 policy is set.

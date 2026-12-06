@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /*
- * SKELETON ONLY - Lumia 950 XL (Talkman) front camera, ST VS6955CA.
+ * SKELETON ONLY - Lumia 950 (talkman) front camera, ST VS6955CA.
  *
  * Wiring from the Lumia ACPI DSDT (CAMF / QCOM2439) and the current
  * Android device tree node qcom,camera@1:

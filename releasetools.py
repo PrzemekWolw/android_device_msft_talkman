@@ -51,7 +51,7 @@ def OTA_RequireLumia(info):
   info.script.AppendExtra(
       '(run_program("/sbin/sh", "-c", "test -e %s") == 0) || abort("%s");'
       % (DPP_BLOCK,
-         "This zip is for the Lumia 950 XL and 950: no Lumia DPP partition "
+         "This zip is for the Lumia 950: no Lumia DPP partition "
          "was found on this phone. Nothing was written."))
   return
 
@@ -149,8 +149,11 @@ def OTA_UpdateBootchain(info):
                    RECOVERY_STATUS))
   AddStatusMessages(s, RECOVERY_STATUS, RECOVERY_MESSAGES, "Recovery")
 
-  s.Print("Bootloader (LK) left as it is. The Lumia 950 XL LK drives the wrong panel.")
-  return
+  s.Print("Checking the bootloader (LK)...")
+  s.AppendExtra('run_program(%s, "lk", "/tmp/emmc_appsboot.mbn", '
+                '"%s", "%s", "%s");'
+                % (sh, LK_OFFICIAL_SHA256, lk_sha, LK_STATUS))
+  AddStatusMessages(s, LK_STATUS, LK_MESSAGES, "Bootloader (LK)")
 
 def AddStatusMessages(script, status, messages, name):
   for word, msg in messages:

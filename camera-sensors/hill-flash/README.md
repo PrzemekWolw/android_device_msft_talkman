@@ -1,7 +1,7 @@
 # Rear flash: libflash_hill
 
-The Lumia 950 XL rear LEDs are driven by the same "Hill" three-channel flash
-IC as the Lumia 950: 8-bit address 0x60 on CCI master 0, ID register 0x00 =
+The Lumia 950 rear LEDs are driven by a "Hill" three-channel flash
+IC (as on the 950 XL): 8-bit address 0x60 on CCI master 0, ID register 0x00 =
 0x16. They are not on PMI8994: in the talkman DSDT the rear flash (`FLSH`,
 `QCOM244B`) has no resource, and PMI8994's flash block (peripheral 0xd300,
 interrupts 0xe9e/0xe9f) belongs to `FLHT`, the tertiary flash that follows

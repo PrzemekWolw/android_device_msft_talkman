@@ -393,8 +393,9 @@ on property:wc_transport.start_hci=false
     stop start_hci_filter
 
 # QMUX must be in multiple groups to support external process connections
-# Talkman data services must see the msm8994 platform; the shim changes
-# only ro.board.platform for these processes (kernel tools/talkman-ril).
+# On MSM8994 the data services must see the msm8994 platform; the shim changes
+# only ro.board.platform for these processes, and only there (kernel
+# tools/talkman-ril).
 # On Android 16 qmuxd and netmgrd load it as a NEEDED library (blobs patched
 # in the vendor tree): an LD_PRELOAD was inherited by the /system/bin/sh they
 # spawn, which cannot load vendor libraries.

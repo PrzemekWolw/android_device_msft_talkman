@@ -1,5 +1,5 @@
 /*
- * Talkman (Lumia 950 XL) rear lens actuator library.
+ * Talkman (Lumia 950) rear lens actuator library.
  *
  * Taken from hraj9258's talkman port (Himanshu Raj,
  * gitlab.com/hraj9258/android_device_msft_talkman, lineage-18.1-talkman,

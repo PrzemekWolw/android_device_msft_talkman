@@ -1,5 +1,5 @@
 /*
- * Talkman (Lumia 950 XL RM-1085) legacy sensors HAL, from the Talkman one.
+ * Talkman (Lumia 950) legacy sensors HAL.
  *
  *   /dev/i2c-4  AK09912 @ 0x0c, ZPA2326 @ 0x5c, ICM-20648 @ 0x68
  *   /dev/i2c-7  QPDS-T900 / APDS-9930 @ 0x39

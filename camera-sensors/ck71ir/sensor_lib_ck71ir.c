@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /*
- * SKELETON ONLY - Lumia 950 XL (Talkman) iris camera, test stream.
+ * SKELETON ONLY - Lumia 950 (talkman) iris camera, test stream.
  *
  * Module "Jopo" (Foxconn), Toshiba SMIA sensor, monochrome, IR filter.
  * Wiring from the Lumia ACPI DSDT (CAMT / QCOM2436) and the kernel node
