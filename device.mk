@@ -168,6 +168,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.bt.bdaddr_path=/persist/bdaddr.txt
 
+# Extra camera app (talkman-camera, org.talkman.camera)
+PRODUCT_PACKAGES += TalkmanCamera
+
 # Charger
 PRODUCT_PACKAGES += \
     charger_res_images
